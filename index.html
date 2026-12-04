@@ -105,7 +105,7 @@ textarea{width:100%;min-height:70px;border-radius:8px;border:1px solid var(--lin
 .bar{height:8px;border-radius:5px;background:var(--line);overflow:hidden;display:flex}.bar i{display:block;height:100%}
 .chg{font-weight:700}.chg.dn{color:var(--ok)}.chg.up{color:var(--red)}
 /* fund */
-.budget{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+.budget{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;margin-bottom:14px;align-items:start}
 .meter{height:22px;border-radius:11px;background:var(--line);overflow:hidden;display:flex;margin:10px 0 8px}
 .meter i{display:block;height:100%}
 .legendrow{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute)}
@@ -154,7 +154,7 @@ tr.rej td{color:var(--mute)}
 @media(max-width:1100px){.basin{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.farm,.budget{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.season{margin-left:0}}
 @media(max-width:900px){.flowsteps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.tiles,.how3{grid-template-columns:minmax(0,1fr)}.dlg svg{display:none}.flowlist{display:block}.demo-tag{display:none}.basin .mapbox{height:62vh;min-height:340px}}
+@media(max-width:600px){.tiles,.how3{grid-template-columns:minmax(0,1fr)}.demo-tag{display:none}.basin .mapbox{height:62vh;min-height:340px}}
 
 /* ===== telefon: uygulama gibi ===== */
 .tabbar,.mtag{display:none}
@@ -247,6 +247,39 @@ button:active:not(:disabled){transform:scale(.97)}
   #appealBtn{width:100%;min-height:46px}
 }
 .mhint{display:none}
+
+.o6{order:6}
+.rows{display:grid;gap:0;margin:6px 0 12px}
+.rows>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.rows>div:last-child{border-bottom:0}
+.rows b{font:800 19px Archivo,sans-serif;white-space:nowrap}
+.rows .hl b{color:var(--ok);font-size:26px}
+.rows .pill{margin-left:4px;vertical-align:1px}
+.tierbar{margin:4px 0 30px}
+.tb-h{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;margin-bottom:6px}.tb-h b{font:800 20px Archivo,sans-serif}.tb-h b.okc{color:var(--ok)}
+.tb{position:relative;height:12px;border-radius:6px;background:var(--line)}
+.tb>span{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--ok)}
+.tb i{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.55}
+.tb em{position:absolute;top:16px;transform:translateX(-50%);font-style:normal;font-size:12px;font-weight:700;color:var(--mute);text-align:center;line-height:1.15}
+.tb em small{font-weight:600}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:14px;align-items:baseline}
+.kv span{color:var(--mute)}.kv b small{font-weight:400;color:var(--mute)}
+.chip{display:inline-block;font-size:11.5px;font-weight:700;border-radius:10px;padding:2px 8px;background:var(--soft);color:var(--blue);margin:1px 4px 1px 0}
+.tiers{width:auto}.tiers td,.tiers th{padding:5px 10px 5px 0;border:0}.tiers input{width:64px;min-height:34px;padding:0 8px}
+.revs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}.revs li{display:flex;flex-direction:column;background:var(--soft);border-radius:10px;padding:8px 10px;font-size:14px}.revs span{font-size:12.5px;color:var(--mute)}
+.flowwrap{overflow-x:auto;margin:0 -4px}
+.flowsteps.five{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:12px}
+.tierline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tierline span{background:var(--soft);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--mute)}.tierline b{display:block;font:800 16px Archivo,sans-serif;color:var(--ok)}
+tr.cut td{border-top:2px dashed var(--red)}
+@media(max-width:720px){
+  .flowwrap svg{min-width:680px}
+  .flowwrap::after{content:"Şemayı yana kaydırın →";display:block;font-size:12px;color:var(--mute);padding:2px 4px 0}
+  .flowsteps.five{display:flex}
+  .tierline{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rows .hl b{font-size:24px}
+  table.m tr.cut::before{content:"Bütçe burada doldu ↓"}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -255,22 +288,22 @@ button:active:not(:disabled){transform:scale(.97)}
 <div class="loading" id="loading">Uydu verisi yükleniyor…</div>
 <header class="top">
   <a class="brand" href="#giris" aria-label="SuSelem başlangıç"><svg width="24" height="24" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2C9 8 5 12 5 16.5a8 8 0 0 0 16 0C21 12 17 8 13 2z" fill="#5aa6ef"/><path d="M9.5 17a3.5 3.5 0 0 0 3.5 3.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>SuSelem</a>
-  <nav class="roles" aria-label="Rol"><a href="#ciftci">Çiftçi</a><a href="#banka">Banka</a><a href="#fon">Ödül fonu</a><a href="#ova">Ova</a></nav>
-  <div class="season"><span class="demo-tag" title="Uydu ölçümleri gerçek Landsat verisi; kullanıcı adları ve sözleşmeler örnektir">Prototip · örnek kullanıcılar</span><label for="yearSel">Sezon</label><select id="yearSel"></select></div>
+  <nav class="roles" aria-label="Rol"><a href="#ciftci">Çiftçi</a><a href="#banka">Banka</a><a href="#ajans">Kalkınma ajansı</a><a href="#ova">Ova</a></nav>
+  <div class="season"><span class="demo-tag" title="Uydu ölçümleri gerçek Landsat verisi; çiftçi adları, sözleşmeler ve tutarlar örnektir">Prototip · örnek kullanıcılar</span><label for="yearSel">Sezon</label><select id="yearSel"></select></div>
 </header>
 
 <main>
 <section class="start view-start" id="v-giris" style="padding:0;max-width:none">
   <div class="in">
     <span class="mtag">Prototip · uydu verisi gerçek, kullanıcılar örnek</span>
-    <h1>Damlaya değil, havzaya kazandırılan suya ödeme.</h1>
-    <p class="l">Uydu her tarlanın gerçek suyunu ölçer; tasarruf eden çiftçi finansman ve ödül alır.</p>
+    <h1>Damlaya değil, havzaya kazandırılan suya destek.</h1>
+    <p class="l">Banka ürünü hasattan önce peşin alır, uydu her tarlanın gerçek suyunu ölçer. Tasarruf eden çiftçinin kâr payını kalkınma ajansı geri öder.</p>
     <div class="btns"><button class="ghost" id="howBtn">Nasıl çalışır?</button><button class="btn-p" id="goDemo">Canlı demoyu aç</button></div>
     <div class="tiles">
-      <a class="tile" href="#ciftci"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><b>Çiftçi</b><span>Tarlalarım, tasarrufum, ödülüm</span></a>
+      <a class="tile" href="#ciftci"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><b>Çiftçi</b><span>Selem, tasarrufum, desteğim</span></a>
       <a class="tile" href="#banka"><span class="ic"><svg width="20" height="20" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 10l10-6 10 6M5 10v9M10 10v9M16 10v9M21 10v9M3 21h20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span><b>Banka</b><span>Selem portföyü, etki raporu</span></a>
-      <a class="tile" href="#fon"><span class="ic"><svg width="20" height="20" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 15l-2 8 6-3 6 3-2-8" stroke="currentColor" stroke-width="2" fill="none"/></svg></span><b>Ödül fonu</b><span>Bütçe, doğrulama, ödeme onayı</span></a>
-      <a class="tile" href="#ova"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><b>Ova</b><span>Havza haritası, obruklar, eğilim</span></a>
+      <a class="tile" href="#ajans"><span class="ic"><svg width="20" height="20" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 22V10l9-6 9 6v12M9 22v-7h8v7M2 22h22" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg></span><b>Kalkınma ajansı</b><span>Kontenjan, doğrulama, ödeme</span></a>
+      <a class="tile" href="#ova"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><b>Ova</b><span>Havza haritası, obruklar</span></a>
     </div>
   </div>
 </section>
@@ -281,50 +314,47 @@ button:active:not(:disabled){transform:scale(.97)}
   <div class="farm">
     <div class="grid">
       <div class="card earn o1" id="earnCard"></div>
-      <div class="card o3"><h2>Sezon</h2><ol class="steps" id="fSteps"></ol>
-        <label class="toggle"><input type="checkbox" id="toInst"> Ödülü bankadaki taksitime say</label></div>
-      <div class="card o5"><h2>Bildirim</h2><div class="sms" id="fSms"></div></div>
+      <div class="card o3" id="contractCard"></div>
+      <div class="card o4"><h2>Sezon</h2><ol class="steps" id="fSteps"></ol></div>
+      <div class="card o6"><h2>Bildirim</h2><div class="sms" id="fSms"></div></div>
     </div>
     <div class="grid">
       <div class="card o2" style="padding:10px"><div class="mapbox" id="farmMap" style="aspect-ratio:4/3"></div></div>
-      <div class="card o4"><h2>Parsellerim</h2><div class="scroll"><table class="m" id="fTable"></table></div>
-        <div style="margin-top:12px" id="appealBox"><button id="appealBtn">Sonuca itiraz et</button></div></div>
+      <div class="card o5"><h2>Parsellerim</h2><div class="scroll"><table class="m" id="fTable"></table></div>
+        <div style="margin-top:12px" id="appealBox"></div></div>
     </div>
   </div>
 </section>
 
 <section class="view" id="v-banka" hidden>
-  <div class="vh"><div><h1>Selem portföyü</h1><div class="sub">Karapınar–Ereğli pilotu · <span id="bYear"></span> sezonu</div></div>
-    <button class="btn-p" id="reportBtn">Yatırımcı etki raporu</button></div>
+  <div class="vh"><div><h1>Selem portföyü</h1><div class="sub">Vakıf Katılım · Karapınar–Ereğli pilotu · <span id="bYear"></span> sezonu</div></div>
+    <button class="btn-p" id="reportBtn">Etki raporu</button></div>
   <div class="kpis" id="bKpis"></div>
   <div class="card" id="reportCard" hidden></div>
   <div class="card" style="margin-top:14px"><div class="filt" id="bFilt" role="group" aria-label="Filtre"></div><div class="scroll"><table class="m" id="bTable"></table></div><div id="bMore" style="margin-top:10px"></div></div>
 </section>
 
-<section class="view" id="v-fon" hidden>
-  <div class="vh"><div><h1>Ödül fonu</h1><div class="sub"><span id="fnYear"></span> sezonu</div></div>
-    <div class="seg" role="tablist" aria-label="Aşama"><button role="tab" id="fsPilot" aria-selected="true"><small>1. aşama · pilot</small>Sabit fiyat</button><button role="tab" id="fsAuc" aria-selected="false"><small>2. aşama</small>Teklif usulü</button></div></div>
-  <div id="fPilot">
+<section class="view" id="v-ajans" hidden>
+  <div class="vh"><div><h1>Kâr payı desteği programı</h1><div class="sub">Mevlana Kalkınma Ajansı · <span id="aYear"></span> sezonu</div></div>
+    <div class="seg" role="tablist" aria-label="Program adımı"><button role="tab" id="tabK" aria-selected="true"><small>Şubat</small>Kontenjan</button><button role="tab" id="tabS" aria-selected="false"><small>Kasım</small>Sonuç ve ödeme</button></div></div>
+  <div id="pK">
     <div class="budget">
-      <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 style="margin:0">Bütçe</h2><button class="btn-ok" id="approveAll">Tümünü onayla</button></div><div class="meter" id="meter"></div><div class="legendrow" id="meterLeg"></div></div>
-      <div class="card"><h2>Kurul ayarları</h2><div class="set">
-        <label for="budgetIn">Yıllık bütçe, TL<input id="budgetIn" type="number" min="0" step="100000" value="12000000"></label>
-        <label for="priceIn">Ödül, TL/ton<input id="priceIn" type="number" min="0" step="0.1" value="3"></label></div>
-        <p class="note" style="margin:8px 0 0">Herkese aynı fiyat · tasarrufun %80'i ödenir</p></div>
+      <div class="card"><h2>Program bütçesi</h2><div class="meter" id="kMeter"></div><div class="legendrow" id="kLeg"></div>
+        <p class="note" style="margin:10px 0 0">Sıra tasarruf potansiyeline göre: bitkinin ihtiyacından en çok fazla sulanan tarlalar önce. Bütçe dolunca kontenjan kapanır; dışarıda kalan çiftçinin selemi ve ölçümü sürer.</p></div>
+      <div class="card"><h2>Ayarlar</h2><div class="set" style="grid-template-columns:minmax(0,1fr)">
+        <label for="budgetIn">Yıllık bütçe, TL<input id="budgetIn" type="number" min="0" step="500000" value="12000000"></label></div>
+        <div class="note" style="margin:12px 0 4px">Kademeli destek · kâr payının ne kadarı ödenir</div>
+        <table class="tiers" id="tierTbl"></table>
+        <p class="note" style="margin:6px 0 0">Kesin eşikler 2027 kalibrasyonundan sonra belirlenir.</p></div>
     </div>
-    <div class="kpis" id="fKpis"></div>
-    <div class="card"><div class="scroll"><table class="m" id="fnTable"></table></div></div>
+    <div class="kpis" id="kKpis"></div>
+    <div class="card"><div class="scroll"><table class="m" id="kTable"></table></div><div id="kMore" style="margin-top:10px"></div></div>
   </div>
-  <div id="fAuc" hidden>
-    <ol class="flowsteps" aria-label="Teklif usulü adımları"><li><b>Şubat</b>Çiftçi teklif verir</li><li><b>Mart</b>Fon en ucuzları seçer</li><li><b>Nisan–Ekim</b>Uydu ölçer</li><li><b>Kasım</b>Ölçülen × teklif fiyatı</li></ol>
-    <div class="budget">
-      <div class="card"><h2>Teklif bütçesi</h2><div class="meter" id="aMeter"></div><div class="legendrow" id="aLeg"></div></div>
-      <div class="card"><h2>Kurul ayarı</h2><div class="set" style="grid-template-columns:minmax(0,1fr)">
-        <label for="aBudgetIn">Bu sezonun bütçesi, TL<input id="aBudgetIn" type="number" min="0" step="250000" value="1000000"></label></div>
-        <p class="note" style="margin:8px 0 0">Ucuz teklifler önce · bütçe bitince alım durur</p></div>
-    </div>
-    <div class="kpis" id="aKpis"></div>
-    <div class="card"><div class="scroll"><table class="m" id="aTable"></table></div></div>
+  <div id="pS" hidden>
+    <div class="card" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 style="margin:0">Ödemeler · aracı banka Vakıf Katılım</h2><button class="btn-ok" id="approveAll">Tümünü onayla</button></div><div class="meter" id="sMeter"></div><div class="legendrow" id="sLeg"></div></div>
+    <div class="kpis" id="sKpis"></div>
+    <div class="card"><div class="scroll"><table class="m" id="sTable"></table></div></div>
+    <div class="card" style="margin-top:14px"><h2>İnceleme · nadas ve itiraz</h2><div id="revList"></div></div>
   </div>
 </section>
 
@@ -341,48 +371,56 @@ button:active:not(:disabled){transform:scale(.97)}
     <div class="grid">
       <div class="card o3"><h2 id="ovaTitle">Karapınar–Ereğli</h2><div class="minis" id="ovaStats"></div>
         <div class="note" style="margin-bottom:2px">Sulanan alan, km²</div><div class="fig" id="figA"><svg></svg></div>
-        <div class="note" style="margin:8px 0 2px">Harcanan su, milyon ton</div><div class="fig" id="figB"><svg></svg></div></div>
+        <div class="note" style="margin:8px 0 2px">Harcanan su, milyon m³</div><div class="fig" id="figB"><svg></svg></div></div>
       <div class="card o2" id="ovaField"><h2>Tarla</h2><p class="note" style="margin:0"><span class="dhint">Haritada bir tarlaya tıklayın.</span><span class="mhint">Haritada bir tarlaya dokunun · iki parmakla yakınlaştırın.</span></p></div>
     </div>
   </div>
 </section>
 </main>
-<nav class="tabbar" aria-label="Bölümler"><a href="#giris"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>Başla</a><a href="#ciftci"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>Çiftçi</a><a href="#banka"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5M5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 20h18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>Banka</a><a href="#fon"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 13.5L7 21l5-2.6 5 2.6-1.5-7.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg></span>Fon</a><a href="#ova"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>Ova</a></nav>
+<nav class="tabbar" aria-label="Bölümler"><a href="#giris"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>Başla</a><a href="#ciftci"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>Çiftçi</a><a href="#banka"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5M5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 20h18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>Banka</a><a href="#ajans"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V10l8-6 8 6v11M9 21v-6h6v6M2 21h20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></span>Ajans</a><a href="#ova"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>Ova</a></nav>
 
 <div class="dlg" id="howDlg" hidden role="dialog" aria-modal="true" aria-labelledby="howT"><div class="box">
   <button class="close" id="howClose" aria-label="Kapat">✕</button>
   <h2 id="howT">Nasıl çalışır?</h2>
-  <svg viewBox="0 0 1000 380" role="img" aria-labelledby="flowT">
-      <title id="flowT">SuSelem para ve veri akışı</title>
+  <div class="flowwrap"><svg viewBox="0 0 1000 486" role="img" aria-labelledby="flowT">
+      <title id="flowT">SuSelem çalışma modeli: 7 taraf, 9 akış</title>
       <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
-      <g font-family="Source Sans 3, sans-serif" font-size="15" fill="currentColor" style="color:var(--mute)">
+      <g font-family="Source Sans 3, sans-serif" font-size="15.5" fill="currentColor" style="color:var(--mute)">
         <g stroke="currentColor" stroke-width="2" fill="none" marker-end="url(#ar)">
-          <path d="M500 92 V150"/>
-          <path d="M405 62 C280 62 170 90 150 150"/>
-          <path d="M595 62 C700 62 780 90 800 150"/>
-          <path d="M252 205 H398"/>
-          <path d="M398 245 H252"/>
-          <path d="M732 230 H602"/>
-          <path d="M800 340 V285"/>
+          <path d="M500 82 V196"/>
+          <path d="M398 52 H264"/>
+          <path d="M602 52 C690 52 735 110 770 196"/>
+          <path d="M145 82 V196"/>
+          <path d="M262 226 H396"/>
+          <path d="M398 278 H264"/>
+          <path d="M145 304 V404"/>
+          <path d="M870 82 V196"/>
+          <path d="M738 252 H604"/>
         </g>
-        <text x="512" y="126">tüketimi ölçer</text>
-        <text x="250" y="50" text-anchor="middle">etki raporu</text>
-        <text x="760" y="50" text-anchor="middle">doğrulanmış tasarruf</text>
-        <text x="325" y="195" text-anchor="middle">peşin ödeme (selem)</text>
-        <text x="325" y="268" text-anchor="middle">hasatta ürün</text>
-        <text x="667" y="220" text-anchor="middle">ton başına ödül</text>
-        <text x="814" y="318">yıllık bütçe</text>
+        <text x="510" y="146">tüketimi ölçer</text>
+        <text x="331" y="40" text-anchor="middle">etki raporu</text>
+        <text x="722" y="120" text-anchor="end">doğrulanmış</text><text x="722" y="139" text-anchor="end">tasarruf</text>
+        <text x="155" y="136">uzun vadeli</text><text x="155" y="155">yeşil kaynak</text>
+        <text x="329" y="216" text-anchor="middle">peşin ödeme</text>
+        <text x="329" y="300" text-anchor="middle">hasatta ürün</text>
+        <text x="155" y="352">ürünü sabit</text><text x="155" y="371">fiyatla satar</text>
+        <text x="880" y="136">yıllık</text><text x="880" y="155">bütçe</text>
+        <text x="671" y="240" text-anchor="middle" fill="var(--ok)" font-weight="700">kâr payı desteği</text>
+        <text x="671" y="276" text-anchor="middle" font-size="13.5">tasarruf oranında,</text><text x="671" y="293" text-anchor="middle" font-size="13.5">banka üzerinden</text>
       </g>
-      <g font-family="Archivo, sans-serif">
-        <rect x="405" y="32" width="190" height="60" rx="12" fill="#0d2131"/><text x="500" y="58" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">Uydu ölçüm</text><text x="500" y="78" fill="#8fd0ff" font-size="13.5" text-anchor="middle">platformu</text>
-        <rect x="400" y="150" width="200" height="110" rx="14" fill="#1d7a4f"/><text x="500" y="200" fill="#fff" font-size="20" font-weight="800" text-anchor="middle">Çiftçi</text><text x="500" y="224" fill="#d9f5e7" font-size="13.5" text-anchor="middle">tarlası ve kuyusu</text>
-        <rect x="40" y="150" width="210" height="110" rx="14" fill="var(--soft)" stroke="#1f6fc5" stroke-width="2"/><text x="145" y="198" fill="var(--deep)" font-size="18" font-weight="800" text-anchor="middle">Katılım bankası</text><text x="145" y="222" fill="var(--mute)" font-size="13.5" text-anchor="middle">selem, murabaha, icara</text>
-        <rect x="730" y="150" width="200" height="130" rx="14" fill="var(--soft)" stroke="#1d7a4f" stroke-width="2"/><text x="830" y="200" fill="var(--deep)" font-size="18" font-weight="800" text-anchor="middle">Ödül fonu</text><text x="830" y="224" fill="var(--mute)" font-size="13.5" text-anchor="middle">bankadan ayrı</text>
-        <rect x="690" y="330" width="280" height="44" rx="10" fill="none" stroke="var(--line)" stroke-width="2"/><text x="830" y="358" fill="var(--ink)" font-size="14.5" font-weight="600" text-anchor="middle">Kamu · şirketler · uluslararası fonlar</text>
+      <g font-family="Archivo, sans-serif" text-anchor="middle">
+        <rect x="400" y="22" width="200" height="60" rx="12" fill="#0d2131"/><text x="500" y="49" fill="#fff" font-size="16" font-weight="700">Uydu ölçüm</text><text x="500" y="69" fill="#8fd0ff" font-size="13.5">platformu</text>
+        <rect x="30" y="22" width="232" height="60" rx="12" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><text x="146" y="49" fill="var(--ink)" font-size="16" font-weight="700">Kalkınma bankası</text><text x="146" y="69" fill="var(--mute)" font-size="13.5">EBRD, İKB grubu</text>
+        <rect x="738" y="22" width="232" height="60" rx="12" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><text x="854" y="49" fill="var(--ink)" font-size="16" font-weight="700">Ajansın kaynağı</text><text x="854" y="69" fill="var(--mute)" font-size="13.5">bakanlık bütçesi, fonlar</text>
+        <rect x="30" y="198" width="232" height="106" rx="14" fill="var(--soft)" stroke="#1f6fc5" stroke-width="2"/><text x="146" y="244" fill="var(--deep)" font-size="19" font-weight="800">Vakıf Katılım</text><text x="146" y="268" fill="var(--mute)" font-size="13.5">selem · ekipman finansmanı</text>
+        <rect x="398" y="198" width="204" height="106" rx="14" fill="#1d7a4f"/><text x="500" y="246" fill="#fff" font-size="21" font-weight="800">Çiftçi</text><text x="500" y="270" fill="#d9f5e7" font-size="13.5">az su isteyen ürün</text>
+        <rect x="738" y="198" width="232" height="106" rx="14" fill="var(--soft)" stroke="#1d7a4f" stroke-width="2"/><text x="854" y="244" fill="var(--deep)" font-size="19" font-weight="800">Kalkınma ajansı</text><text x="854" y="268" fill="var(--mute)" font-size="13.5">pilotta MEVKA</text>
+        <rect x="30" y="406" width="232" height="60" rx="12" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><text x="146" y="433" fill="var(--ink)" font-size="16" font-weight="700">Ürünün alıcısı</text><text x="146" y="453" fill="var(--mute)" font-size="13.5">bakliyat / un fabrikası, TMO</text>
       </g>
-    </svg>
-  <ol class="flowlist"><li>Uydu her tarlanın suyunu ölçer.</li><li>Banka ürünü hasattan önce peşin alır (selem).</li><li>Ödül fonu doğrulanan her ton için öder.</li></ol>
-  <div class="how3"><div><b>Ölç</b><span>Uydu, sezonluk su. Cihaz yok.</span></div><div><b>Finanse et</b><span>Selem: hasattan önce peşin.</span></div><div><b>Ödüllendir</b><span>Doğrulanan her ton için ödül.</span></div></div>
+    </svg></div>
+
+  <ol class="flowsteps five" aria-label="Bir sezon"><li><b>Şubat</b>Başvuru, ajans kontenjanı</li><li><b>Mart</b>Banka ürünü peşin alır, alıcıya satar</li><li><b>Nisan–Ekim</b>Uydu suyu ölçer</li><li><b>Temmuz</b>Hasat, ürün alıcıya gider</li><li><b>Kasım</b>Tasarruf oranında kâr payı iadesi</li></ol>
+  <div class="tierline"><span><b>%10'un altı</b>ödeme yok</span><span><b>%10</b>kâr payının yarısı</span><span><b>%15</b>dörtte üçü</span><span><b>%20+</b>tamamı</span></div>
   <div style="margin-top:14px;text-align:right"><button class="btn-p" id="howGo">Canlı demoyu aç</button></div>
 </div></div>
 
@@ -402,10 +440,19 @@ const pool = m3 => Math.max(1, Math.round(m3 / 2500));
 const STOPS = [[300,[239,224,160,0]],[400,[233,214,122,140]],[550,[140,201,161,200]],[700,[44,159,184,220]],[850,[28,94,168,235]],[1000,[18,46,107,245]]];
 function ramp(v) { if (v <= STOPS[0][0]) return STOPS[0][1]; for (let i = 1; i < STOPS.length; i++) { const [a, ca] = STOPS[i - 1], [b, cb] = STOPS[i]; if (v <= b) { const t = (v - a) / (b - a); return ca.map((c, k) => c + (cb[k] - c) * t); } } return STOPS[STOPS.length - 1][1]; }
 const loadImg = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
-const KWH = 0.82, TARIFF = 4.94, SELEM_DA = 4750, MIN_NB = 5;
+const KWH = 0.82, TARIFF = 4.94, CO2 = 0.459, MIN_NB = 5;
+// Selem (örnek): banka beklenen hasadın %60'ını peşin alır ve aynı gün alıcıya %20 fazlasına satar.
+// Aradaki fark bankanın kâr payıdır = ajansın ödeyebileceği en yüksek destek.
+const SHARE = 0.6, KAR = 0.20, KC = 0.55;
+const CROPS = {
+  nohut: {ad: 'Nohut', verim: 0.20, fiyat: 50000, alici: 'Bakliyat fabrikası'},
+  mercimek: {ad: 'Mercimek', verim: 0.18, fiyat: 40000, alici: 'Bakliyat fabrikası'},
+  arpa: {ad: 'Arpa', verim: 0.50, fiyat: 12000, alici: 'TMO'}};
+let tiers = [[10, 50], [15, 75], [20, 100]];
 
-let bFilter = 'all', bAll = false, D, years = [], Y, et = {}, etCanvas = {}, rgbImg = null, farmers = [], me = null, price = 3, budget = 12000000;
-const approved = new Set(), appeals = new Set(), inst = new Set();
+let bFilter = 'all', bAll = false, kAll = false, D, years = [], Y, et = {}, etCanvas = {}, rgbImg = null, farmers = [], me = null, budget = 12000000, aTab = 'K';
+const approved = new Set(), appeals = new Set();
+const hash = (n, k) => ((n * 2654435761 + k * 40503) >>> 0) % 1000 / 1000;
 
 // ---------- ölçüm ----------
 function nbOf(f) {
@@ -414,46 +461,84 @@ function nbOf(f) {
   if (n.length < 3) n = D.fields.filter(g => g !== f).sort((a, b) => d(a) - d(b)).slice(0, 8);
   return n;
 }
+const prevYears = y => [y - 3, y - 2, y - 1].filter(v => years.includes(v));
+const etoOf = v => D.climate[v]?.eto_mm;
+// başlangıç noktası: önceki üç sezonun ortalaması (sezon başlamadan bilinir)
+function baseOf(f, y) { const ob = prevYears(y).map(v => f.et[v]).filter(v => v != null); return ob.length >= 2 ? ob.reduce((a, b) => a + b) / ob.length : null; }
+// bitkinin ihtiyacı (örnek): önceki üç yılın referans buharlaşması × bitki katsayısı
+function needOf(y) { const e = prevYears(y).map(etoOf).filter(v => v); return e.length ? KC * e.reduce((a, b) => a + b) / e.length : null; }
 function calc(f, y) {
   const nb = f.nb || (f.nb = nbOf(f)), nbm = yy => median(nb.map(g => g.et[yy]));
-  const prev = [y - 3, y - 2, y - 1].filter(v => years.includes(v));
-  const ob = prev.map(v => f.et[v]).filter(v => v != null), nbb = prev.map(nbm).filter(v => v != null);
-  const now = f.et[y], nbNow = nbm(y), r = {now, method: f.nbIn >= MIN_NB ? 'komsu' : 'hava'};
-  const eto = v => D.climate[v]?.eto_mm, ebs = prev.map(eto).filter(v => v);
-  if (now != null && ob.length >= 2) {
-    r.base = ob.reduce((a, b) => a + b) / ob.length;
+  const prev = prevYears(y), nbb = prev.map(nbm).filter(v => v != null);
+  const now = f.et[y], nbNow = nbm(y), r = {now, base: baseOf(f, y), method: f.nbIn >= MIN_NB ? 'komsu' : 'hava'};
+  const ebs = prev.map(etoOf).filter(v => v);
+  if (now != null && r.base != null) {
     if (r.method === 'komsu' && nbb.length >= 2 && nbNow != null) r.save = (r.base - now) - (nbb.reduce((a, b) => a + b) / nbb.length - nbNow);
-    else if (eto(y) && ebs.length) { r.method = 'hava'; r.save = r.base * eto(y) / (ebs.reduce((a, b) => a + b) / ebs.length) - now; }
-    if (r.save != null) r.fallow = (f.ndvi[y] ?? 1) < 0.35;
+    else if (etoOf(y) && ebs.length) { r.method = 'hava'; r.save = r.base * etoOf(y) / (ebs.reduce((a, b) => a + b) / ebs.length) - now; }
+    if (r.save != null) { r.fallow = (f.ndvi[y] ?? 1) < 0.35; r.pct = r.save / r.base * 100; }
   }
   return r;
 }
+const tierFrac = pct => { for (const [t, p] of [...tiers].sort((a, b) => b[0] - a[0])) if (pct >= t) return p / 100; return 0; };
+const tierName = fr => fr >= 1 ? 'Tamamı' : fr === 0.75 ? 'Dörtte üçü' : fr === 0.5 ? 'Yarısı' : fr > 0 ? '%' + fmt(fr * 100) : '—';
 // çiftçi: bütün parseller birlikte
 function farmCalc(fm, y) {
   const ps = fm.fields.map(f => ({f, r: calc(f, y)}));
   const valid = ps.filter(p => p.r.save != null && !p.r.fallow);
   const meas = valid.reduce((s, p) => s + p.r.save * p.f.area_ha * 10, 0);
-  const da = fm.fields.reduce((s, f) => s + f.area_ha * 10, 0);
+  const baseTot = valid.reduce((s, p) => s + p.r.base * p.f.area_ha * 10, 0);
   const use = ps.reduce((s, p) => s + (p.r.now ?? 0) * p.f.area_ha * 10, 0);
-  const saved = Math.max(0, meas), credit = saved * 0.8;
-  const status = !valid.length ? 'veri' : ps.some(p => p.r.fallow) ? 'nadas' : meas > 0 ? 'ok' : 'yok';
-  return {ps, meas, saved, credit, da, use, reward: credit * price, elec: saved * KWH * TARIFF, kwh: saved * KWH, status};
+  const pct = baseTot ? meas / baseTot * 100 : null;
+  const status = !valid.length ? 'veri' : ps.some(p => p.r.fallow) ? 'nadas' : pct >= Math.min(...tiers.map(t => t[0])) ? 'ok' : 'yok';
+  const saved = Math.max(0, meas), frac = status === 'ok' ? tierFrac(pct) : 0;
+  const inK = kont(y).ids.has(fm.id), destek = inK ? fm.c.kar * frac : 0;
+  return {ps, meas, saved, pct, da: fm.da, use, status, frac, inK, destek, elec: saved * KWH * TARIFF, kwh: saved * KWH};
 }
+// Şubat: kontenjan, tasarruf potansiyeline göre (sezon sonucundan bağımsız)
+function potOf(fm, y) {
+  const n = needOf(y); let ex = 0, da = 0;
+  for (const f of fm.fields) { const b = baseOf(f, y); if (b == null || n == null) continue; ex += Math.max(0, b - n) * f.area_ha * 10; da += f.area_ha * 10; }
+  return da ? ex / da : null;
+}
+const kCache = new Map();
+function kont(y) {
+  const key = y + '|' + budget; if (kCache.has(key)) return kCache.get(key);
+  const list = farmers.map(fm => ({fm, pot: potOf(fm, y)})).sort((a, b) => (b.pot ?? -1) - (a.pot ?? -1) || a.fm.id - b.fm.id);
+  let cum = 0, cut = -1; const ids = new Set();
+  list.forEach((r, i) => { r.ok = cut < 0 && r.pot != null && cum + r.fm.c.kar <= budget; if (r.ok) { cum += r.fm.c.kar; ids.add(r.fm.id); } else if (cut < 0) cut = i; r.cum = cum; });
+  const res = {list, ids, cum, cut}; kCache.set(key, res); return res;
+}
+const isPaid = fm => Y < years[years.length - 1] || approved.has(fm.id);
 const STATUS = {ok: ['ok', 'Tasarruf doğrulandı'], yok: ['no', 'Tasarruf yok'], nadas: ['warn', 'Nadas · inceleme'], veri: ['no', 'Veri yok']};
 const pill = s => `<span class="pill ${STATUS[s][0]}">${STATUS[s][1]}</span>`;
+// eşik mantığıyla tutarlı olsun diye aşağı yuvarlanır (%14,97 → %14)
+const pctTxt = p => p == null ? '–' : (p >= 0 ? '%' : '−%') + fmt(Math.trunc(Math.abs(p)));
+function aidState(fm, c) {
+  if (!c.inK) return ['no', 'Kontenjan dışı'];
+  if (c.status !== 'ok') return ['no', 'Hak edilmedi'];
+  return isPaid(fm) ? ['ok', 'Ödendi'] : ['warn', 'Onay bekliyor'];
+}
 
-// ---------- örnek çiftçiler (tarlalar gerçek, isimler örnek) ----------
+// ---------- örnek çiftçiler (tarlalar gerçek; isimler ve sözleşmeler örnek) ----------
 const FIRST = ['Hasan','Ayşe','Mehmet','Fatma','Ali','Zeynep','Mustafa','Emine','Hüseyin','Hatice','İbrahim','Elif','Osman','Meryem','Yusuf','Sultan','Ramazan','Havva','Halil','Zehra','Kemal','Şerife','Recep','Gülsüm','Murat','Nuray','Ahmet','Hanife','Bekir','Esra'];
 const INIT = 'YKDŞRTAÇBÖSGEUMİPZCNLHVOF';
+function contract(fm) {
+  const cr = CROPS[fm.crop], ton = Math.round(fm.da * cr.verim * SHARE * 10) / 10, sale = Math.round(ton * cr.fiyat);
+  const selem = Math.round(sale / (1 + KAR)); return {ton, sale, selem, kar: sale - selem};
+}
 function buildFarmers() {
   const left = new Set(D.fields), out = [], dist = (a, b) => Math.hypot(a.px[0] - b.px[0], a.px[1] - b.px[1]) * D.meta.res;
   for (const f of [...D.fields].sort((a, b) => a.id - b.id)) {
     if (!left.has(f)) continue;
     left.delete(f); const k = 1 + (f.id * 37) % 4, g = [f];
     [...left].filter(o => dist(o, f) < 2500).sort((a, b) => dist(a, f) - dist(b, f)).slice(0, k - 1).forEach(o => { left.delete(o); g.push(o); });
-    const i = out.length;
-    out.push({id: i + 1, name: `${FIRST[(i * 7) % FIRST.length]} ${INIT[(i * 11) % INIT.length]}.`, fields: g,
-      town: f.lon < 33.75 ? 'Karapınar' : 'Ereğli', equip: ['Damla sulama · murabaha', '—', '—', 'Güneş pompası · icara', '—'][(f.id * 13) % 5]});
+    const i = out.length, fi = (i * 7) % FIRST.length, h = hash(i + 1, 3);
+    const fm = {id: i + 1, name: `${FIRST[fi]} ${INIT[(i * 11) % INIT.length]}.`, fields: g, town: f.lon < 33.75 ? 'Karapınar' : 'Ereğli',
+      crop: h < 0.5 ? 'nohut' : h < 0.75 ? 'mercimek' : 'arpa',
+      equip: ['Damla sulama · murabaha', '', '', 'Güneş pompası · icara', ''][(f.id * 13) % 5],
+      tags: [hash(i + 1, 5) < 0.7 ? 'Kooperatif' : '', fi % 2 ? 'Kadın' : '', hash(i + 1, 9) < 0.2 ? 'Genç' : ''].filter(Boolean)};
+    fm.da = g.reduce((s, x) => s + x.area_ha * 10, 0); fm.c = contract(fm);
+    out.push(fm);
   }
   for (const fm of out) for (const f of fm.fields) f.owner = fm;
   return out;
@@ -531,30 +616,50 @@ function MapView(box, o) {
 
 // ---------- görünümler ----------
 let startMap, farmMap, ovaMap, ovaSel = null;
+const kpis = arr => arr.map(([b, s, c]) => `<div class="kpi ${c || ''}"><b>${b}</b><span>${s}</span></div>`).join('');
+const mn = v => v >= 1e6 ? fmt(v / 1e6, 1) + ' mn TL' : fmt(v) + ' TL';
+const tagChips = fm => fm.tags.map(t => `<span class="chip">${t}</span>`).join('');
+
 function renderFarmer() {
-  const fm = me, c = farmCalc(fm, Y);
+  const fm = me, c = farmCalc(fm, Y), k = fm.c, cr = CROPS[fm.crop], last = Y === years[years.length - 1];
+  const [aCls, aTxt] = aidState(fm, c), paid = c.destek > 0 && isPaid(fm);
   $('fName').textContent = fm.name;
-  $('fSub').textContent = `${fm.town} · ${fm.fields.length} parsel · ${fmt(c.da)} dekar`;
-  const paid = Y < years[years.length - 1], ok = c.status === 'ok';
-  const appr = paid || approved.has(fm.id);
-  $('earnCard').innerHTML = `<div class="note">${Y} sezonu · tahmini kazanç</div>
-    <span class="num">${ok ? fmt(c.reward + c.elec) + ' TL' : '0 TL'}</span>
-    <div class="split"><span><i class="d od"></i>Ödül <b>${fmt(ok ? c.reward : 0)} TL</b></span><span><i class="d el"></i>Elektrik <b>${fmt(ok ? c.elec : 0)} TL</b></span></div>
-    ${pill(c.status)}
-    <div class="facts"><div><b>${fmt(c.saved)}</b><span>ton su kurtarıldı</span></div><div><b>${fmt(c.kwh / 1000, 1)}</b><span>MWh elektrik</span></div><div><b>${fmt(fm.fields.length ? c.use / c.da : null)}</b><span>ton/da harcandı</span></div></div>`;
-  const ys = String(Y);
-  const steps = [
-    ['done', 'Kayıt ve parsel onayı', `Şubat ${ys} · kooperatif`, ''],
-    ['done', 'Selem ödemesi', `Mart ${ys}`, `${fmt(c.da * SELEM_DA)} TL`],
-    [Y <= years[years.length - 1] ? 'done' : 'now', 'Uydu ölçümü', `Nisan – Ekim ${ys}`, `${D.scenes.filter(s => s.d.startsWith(ys)).length} geçiş`],
-    ['done', 'Sonuç', `Kasım ${ys}`, ok ? `${fmt(c.saved)} ton` : 'tasarruf yok'],
-    [ok ? (appr ? 'done' : 'now') : '', 'Ödül ödemesi', ok ? (appr ? (inst.has(fm.id) ? 'Taksitten düşüldü' : 'Hesaba yatırıldı') : 'Fon onayı bekleniyor') : '—', ok ? `${fmt(c.reward)} TL` : '']];
+  $('fSub').textContent = `${fm.town} · ${fm.fields.length} parsel · ${fmt(c.da)} dekar · ${cr.ad}`;
+  // tasarruf oranı çubuğu: 0–25 %, kademe çizgileri
+  const P = Math.max(0, Math.min(25, c.pct ?? 0)), pos = v => v / 25 * 100 + '%';
+  const marks = tiers.map(([t, p]) => `<i style="left:${pos(t)}"></i><em style="left:${pos(t)}">%${t}<br><small>${p === 100 ? 'tamamı' : p === 75 ? '¾' : p === 50 ? '½' : '%' + p}</small></em>`).join('');
+  $('earnCard').innerHTML = `<div class="note">${Y} sezonu</div>
+    <div class="rows">
+      <div><span>Selem · Mart'ta peşin</span><b>${fmt(k.selem)} TL</b></div>
+      <div class="hl"><span>Ajans desteği · Kasım <span class="pill ${aCls}">${aTxt}</span></span><b>${fmt(c.destek)} TL</b></div>
+      <div><span>Elektrik tasarrufu</span><b>${fmt(c.elec)} TL</b></div>
+    </div>
+    <div class="tierbar" aria-label="Tasarruf oranı ${pctTxt(c.pct)}"><div class="tb-h"><span>Tasarruf oranı <small class="note">· komşu tarlalarla karşılaştırmalı</small></span><b class="${c.status === 'ok' ? 'okc' : ''}">${c.status === 'veri' || c.status === 'nadas' ? STATUS[c.status][1] : pctTxt(c.pct)}</b></div>
+      <div class="tb"><span style="width:${pos(P)}"></span>${marks}</div></div>
+    <div class="facts"><div><b>${fmt(c.saved)}</b><span>m³ su kurtarıldı</span></div><div><b>${fmt(c.kwh / 1000, 1)}</b><span>MWh elektrik</span></div><div><b>${fmt(c.use / c.da)}</b><span>ton/da harcandı</span></div></div>`;
+  $('contractCard').innerHTML = `<h2>Selem sözleşmesi</h2><div class="kv">
+    <span>Ürün</span><b>${fmt(k.ton, 1)} ton ${cr.ad.toLowerCase()} · Temmuz'da teslim</b>
+    <span>Banka öder</span><b>${fmt(k.selem)} TL, peşin</b>
+    <span>Alıcı</span><b>${cr.alici} · ${fmt(k.sale)} TL</b>
+    <span>En yüksek destek</span><b>${fmt(k.kar)} TL <small>bankanın kâr payı</small></b>
+    ${fm.equip ? `<span>Ekipman</span><b>${fm.equip}</b>` : ''}</div>`;
+  const ys = String(Y), steps = [
+    ['done', 'Başvuru', `Şubat · ${fm.tags.includes('Kooperatif') ? 'kooperatif üzerinden' : 'ziraat odası'}`, c.inK ? 'Kontenjanda' : 'Kontenjan dışı'],
+    ['done', 'Selem ödemesi', `Mart ${ys}`, `${fmt(k.selem)} TL`],
+    [last ? 'done' : 'done', 'Uydu ölçümü', `Nisan – Ekim`, `${D.scenes.filter(s => s.d.startsWith(ys)).length} geçiş`],
+    ['done', 'Hasat ve teslim', `Temmuz · ${cr.alici}`, `${fmt(k.ton, 1)} t`],
+    ['done', 'Sonuç', 'Kasım · SMS', c.status === 'ok' ? pctTxt(c.pct) + ' tasarruf' : STATUS[c.status][1]],
+    [c.destek > 0 ? (paid ? 'done' : 'now') : '', 'Ajans ödemesi', c.destek > 0 ? (paid ? 'Hesaba yatırıldı' : 'Ajans onayı bekleniyor') : c.inK ? 'Eşiğin altında' : 'Kontenjan dışı', c.destek > 0 ? `${fmt(c.destek)} TL` : '—']];
   $('fSteps').innerHTML = steps.map(([s, t, d, v], i) => `<li class="${s}"><i>${s === 'done' ? '✓' : i + 1}</i><span><b>${t}</b><small>${d}</small></span><em>${esc(v)}</em></li>`).join('');
-  $('toInst').checked = inst.has(fm.id); $('toInst').disabled = !ok;
-  $('fSms').innerHTML = `<small>SuSelem · SMS</small>${ok ? `${esc(fm.name)}, ${Y} sezonunda ${fmt(c.saved)} ton su tasarrufunuz uydu ile doğrulandı. Ödülünüz ${fmt(c.reward)} TL${appr ? ' ödendi.' : '; fon onayından sonra ödenecek.'}` : c.status === 'nadas' ? `${esc(fm.name)}, bir parseliniz bu yaz boş görünüyor. Tarım danışmanımız sizi arayacak.` : `${esc(fm.name)}, ${Y} sezonunda tasarruf ölçülmedi. Danışmanınızdan destek alabilirsiniz.`}`;
-  const rows = c.ps.map(({f, r}) => { const ch = r.now != null && r.base != null ? r.now - r.base : null;
-    const st = r.save == null ? 'veri' : r.fallow ? 'nadas' : r.save > 0 ? 'ok' : 'yok';
-    return `<tr><td>Tarla ${f.id}</td><td class="n">${fmt(f.area_ha * 10)}</td><td class="n">${fmt(r.now)}</td><td class="n">${fmt(r.base)}</td><td class="n"><span class="chg ${ch < 0 ? 'dn' : 'up'}">${ch == null ? '–' : (ch > 0 ? '+' : '−') + fmt(Math.abs(ch))}</span></td><td>${pill(st)}</td></tr>`; }).join('');
+  const sms = c.destek > 0 ? `${Y} sezonunda su tasarrufunuz uydu ile doğrulandı. Tasarruf oranınız ${pctTxt(c.pct)}; kâr payı desteğiniz olan ${fmt(c.destek)} TL${paid ? ' Vakıf Katılım\'daki hesabınıza aktarıldı.' : ', ajans onayından sonra Vakıf Katılım\'daki hesabınıza aktarılacak.'}`
+    : c.status === 'ok' ? `${Y} sezonunda su tasarrufunuz uydu ile doğrulandı (${pctTxt(c.pct)}). Bu sezon ajans kontenjanında olmadığınız için destek ödenmeyecek; elektrikten tasarrufunuz yaklaşık ${fmt(c.elec)} TL.`
+    : c.status === 'nadas' ? `Bir parseliniz bu yaz ekilmemiş görünüyor. Tarım danışmanımız sizi arayacak.`
+    : c.status === 'veri' ? `Bu sezon tarlalarınız için yeterli uydu görüntüsü yok. Tarım danışmanımız sizi arayacak.`
+    : `${Y} sezonunda tasarruf oranınız ${pctTxt(c.pct)}. Desteğe hak kazanmak için en az %${tiers[0][0]} gerekir. Tarım danışmanımız sizi arayacak.`;
+  $('fSms').innerHTML = `<small>SuSelem · SMS</small>${esc(sms)}`;
+  const rows = c.ps.map(({f, r}) => { const st = r.save == null ? 'veri' : r.fallow ? 'nadas' : r.pct >= tiers[0][0] ? 'ok' : 'yok';
+    const ch = r.now != null && r.base != null ? (r.now - r.base) / r.base * 100 : null;
+    return `<tr><td>Tarla ${f.id}</td><td class="n">${fmt(f.area_ha * 10)}</td><td class="n">${fmt(r.now)}</td><td class="n">${fmt(r.base)}</td><td class="n"><span class="chg ${ch < 0 ? 'dn' : 'up'}">${ch == null ? '–' : (ch > 0 ? '+' : '−') + '%' + fmt(Math.abs(ch))}</span></td><td>${pill(st)}</td></tr>`; }).join('');
   $('fTable').innerHTML = `<thead><tr><th>Parsel</th><th class="n">Dekar</th><th class="n">${Y}, ton/da</th><th class="n">Başlangıç</th><th class="n">Değişim</th><th>Durum</th></tr></thead><tbody>${rows}</tbody>`;
   $('appealBox').innerHTML = appeals.has(fm.id) ? `<div class="okmsg">İtirazınız alındı. Tarım danışmanı 10 gün içinde tarlanızı ziyaret edecek.</div>` : `<button id="appealBtn">Sonuca itiraz et</button>`;
   $('appealBtn')?.addEventListener('click', () => { $('appealBox').innerHTML = `<label class="note" for="appealTxt">İtiraz nedeni</label><textarea id="appealTxt"></textarea><div style="display:flex;gap:8px;margin-top:8px"><button class="btn-p" id="appealSend">Gönder</button><button id="appealCancel">Vazgeç</button></div>`;
@@ -562,93 +667,95 @@ function renderFarmer() {
   const xs = fm.fields.flatMap(f => [f.bb[0], f.bb[2]]), yy = fm.fields.flatMap(f => [f.bb[1], f.bb[3]]);
   farmMap.setFocus([Math.min(...xs), Math.min(...yy), Math.max(...xs), Math.max(...yy)]);
 }
+
+function seasonSum() {
+  const rs = farmers.map(fm => [fm, farmCalc(fm, Y)]), ok = rs.filter(([, c]) => c.status === 'ok');
+  const water = ok.reduce((s, [, c]) => s + c.saved, 0);
+  return {rs, ok, water, kwh: water * KWH, selem: farmers.reduce((s, fm) => s + fm.c.selem, 0), da: farmers.reduce((s, fm) => s + fm.da, 0),
+    aid: rs.reduce((s, [, c]) => s + c.destek, 0), paid: rs.reduce((s, [fm, c]) => s + (isPaid(fm) ? c.destek : 0), 0)};
+}
 function renderBank() {
   $('bYear').textContent = Y;
-  const rs = farmers.map(fm => [fm, farmCalc(fm, Y)]);
-  const tot = k => rs.reduce((s, [, c]) => s + c[k], 0), okN = rs.filter(([, c]) => c.status === 'ok').length;
-  const da = tot('da');
-  $('bKpis').innerHTML = [[fmt(farmers.length), 'çiftçi'], [fmt(da), 'dekar'], [fmt(da * SELEM_DA / 1e6, 1) + ' mn TL', 'selem (örnek)'], [fmt(tot('saved')), 'ton doğrulanmış tasarruf', 'g'], [`${okN} / ${farmers.length}`, 'tasarruf eden çiftçi']]
-    .map(([b, s, c]) => `<div class="kpi ${c || ''}"><b>${b}</b><span>${s}</span></div>`).join('');
-  rs.sort((a, b) => b[1].saved - a[1].saved);
-  const F = [['all', 'Tümü', () => true], ['ok', 'Tasarruf', c => c.status === 'ok'], ['nadas', 'İnceleme', c => c.status === 'nadas'], ['yok', 'Tasarruf yok', c => c.status === 'yok' || c.status === 'veri']];
-  $('bFilt').innerHTML = F.map(([k, l, fn]) => `<button data-k="${k}" aria-pressed="${bFilter === k}">${l} · ${rs.filter(([, c]) => fn(c)).length}</button>`).join('');
+  const S = seasonSum(), rs = [...S.rs];
+  $('bKpis').innerHTML = kpis([[mn(S.selem), 'selem portföyü'], [fmt(farmers.length), 'çiftçi · ' + fmt(S.da) + ' da'], [fmt(S.water / 1000) + ' bin m³', 'doğrulanmış su tasarrufu', 'g'], [`${S.ok.length} / ${farmers.length}`, 'tasarrufu doğrulanan'], [mn(S.aid), 'ajans desteği, banka üzerinden']]);
+  rs.sort((a, b) => (b[1].pct ?? -999) - (a[1].pct ?? -999));
+  const F = [['all', 'Tümü', () => true], ['ok', 'Tasarruf doğrulandı', c => c.status === 'ok'], ['ins', 'İnceleme', (c, fm) => c.status === 'nadas' || appeals.has(fm.id)], ['yok', 'Tasarruf yok', c => c.status === 'yok'], ['veri', 'Veri yok', c => c.status === 'veri']];
+  $('bFilt').innerHTML = F.map(([k, l, fn]) => `<button data-k="${k}" aria-pressed="${bFilter === k}">${l} · ${rs.filter(([fm, c]) => fn(c, fm)).length}</button>`).join('');
   $('bFilt').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { bFilter = b.dataset.k; bAll = false; renderBank(); }));
-  const shown = rs.filter(([, c]) => F.find(x => x[0] === bFilter)[2](c)), lim = bAll ? shown : shown.slice(0, 15);
+  const shown = rs.filter(([fm, c]) => F.find(x => x[0] === bFilter)[2](c, fm)), lim = bAll ? shown : shown.slice(0, 15);
   $('bMore').innerHTML = shown.length > 15 && !bAll ? `<button id="bMoreBtn">Tümünü göster (${shown.length})</button>` : '';
   $('bMoreBtn')?.addEventListener('click', () => { bAll = true; renderBank(); });
-  $('bTable').innerHTML = `<thead><tr><th>Çiftçi</th><th class="mh">Bölge</th><th class="n">Dekar</th><th class="n mh">Selem, TL</th><th class="mh">Ekipman</th><th class="n">Tasarruf, ton</th><th>Durum</th></tr></thead><tbody>${lim.map(([fm, c]) => `<tr class="click" data-id="${fm.id}" tabindex="0"><td><b>${esc(fm.name)}</b></td><td>${fm.town}</td><td class="n">${fmt(c.da)}</td><td class="n">${fmt(c.da * SELEM_DA)}</td><td>${fm.equip}</td><td class="n">${fmt(c.saved)}</td><td>${pill(c.status)}</td></tr>`).join('')}</tbody>`;
+  $('bTable').innerHTML = `<thead><tr><th>Çiftçi</th><th>Ürün</th><th class="n mh">Dekar</th><th class="n">Selem, TL</th><th class="mh">Alıcı</th><th class="n">Tasarruf</th><th class="n">Ajans desteği, TL</th><th>Durum</th></tr></thead><tbody>${lim.map(([fm, c]) => { const [ac, at] = aidState(fm, c);
+    return `<tr class="click" data-id="${fm.id}" tabindex="0"><td><b>${esc(fm.name)}</b>${appeals.has(fm.id) ? ' <span class="pill warn">itiraz</span>' : ''}</td><td>${fmt(fm.c.ton, 1)} t ${CROPS[fm.crop].ad.toLowerCase()}</td><td class="n">${fmt(c.da)}</td><td class="n">${fmt(fm.c.selem)}</td><td>${CROPS[fm.crop].alici}</td><td class="n">${c.status === 'ok' || c.status === 'yok' ? pctTxt(c.pct) : '–'}</td><td class="n">${c.destek ? fmt(c.destek) : ''} <span class="pill ${ac}">${at}</span></td><td>${pill(c.status)}</td></tr>`; }).join('')}</tbody>`;
   $('bTable').querySelectorAll('tr.click').forEach(tr => { const go = () => { me = farmers.find(f => f.id === +tr.dataset.id); location.hash = 'ciftci'; }; tr.addEventListener('click', go); tr.addEventListener('keydown', e => { if (e.key === 'Enter') go(); }); });
   if (!$('reportCard').hidden) report();
 }
 function report() {
-  const rs = farmers.map(fm => farmCalc(fm, Y)), s = rs.reduce((a, c) => a + c.saved, 0), kwh = s * KWH;
-  const txt = `SuSelem etki raporu · ${Y} sezonu\nKarapınar–Ereğli pilotu · ${farmers.length} çiftçi · ${fmt(rs.reduce((a, c) => a + c.da, 0))} dekar\nUyduyla doğrulanmış su tasarrufu: ${fmt(s)} ton (ödemeye esas: ${fmt(s * 0.8)} ton)\nÖnlenen pompa elektriği: ${fmt(kwh / 1000, 1)} MWh · CO₂: ${fmt(kwh * 0.459 / 1000, 1)} ton\nÖlçüm: Landsat 8/9 + ERA5, SuSelem MRV`;
-  $('reportCard').innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h2 style="margin:0">Yeşil kira sertifikası yatırımcı raporu</h2><button id="copyRep">Kopyala</button></div><pre style="white-space:pre-wrap;font:14px/1.6 'Source Sans 3',sans-serif;margin:10px 0 0">${esc(txt)}</pre>`;
+  const S = seasonSum(), eq = farmers.filter(fm => fm.equip).length;
+  const txt = `SuSelem etki raporu · ${Y} sezonu
+Karapınar–Ereğli pilotu · ${farmers.length} çiftçi · ${fmt(S.da)} dekar · selem portföyü ${fmt(S.selem)} TL
+Uyduyla doğrulanmış su tasarrufu: ${fmt(S.water)} m³ (${S.ok.length} çiftçi, en az %${tiers[0][0]} tasarruf)
+Önlenen pompa elektriği: ${fmt(S.kwh / 1000, 1)} MWh · CO₂ azaltımı: ${fmt(S.kwh * CO2 / 1000, 1)} ton
+Kalkınma ajansı kâr payı desteği: ${fmt(S.aid)} TL (kontenjan ${kont(Y).ids.size} çiftçi)
+Ekipman finansmanı: ${eq} çiftçi (damla sulama, güneş enerjili pompa)
+Ölçüm: Landsat 8/9 + ERA5 · SuSelem ölçüm platformu`;
+  $('reportCard').innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h2 style="margin:0">Kalkınma ajansı ve kaynak sağlayıcılar için</h2><button id="copyRep">Kopyala</button></div><pre style="white-space:pre-wrap;font:14px/1.6 'Source Sans 3',sans-serif;margin:10px 0 0">${esc(txt)}</pre>`;
   $('copyRep').addEventListener('click', async () => { try { await navigator.clipboard.writeText(txt); $('copyRep').textContent = 'Kopyalandı'; } catch (e) { $('copyRep').textContent = 'Kopyalanamadı'; } });
 }
-function renderFund() {
-  $('fnYear').textContent = Y;
-  const rs = farmers.map(fm => [fm, farmCalc(fm, Y)]).filter(([, c]) => c.status === 'ok').sort((a, b) => b[1].reward - a[1].reward);
-  const paidPast = Y < years[years.length - 1], isAp = fm => paidPast || approved.has(fm.id);
-  const total = rs.reduce((s, [, c]) => s + c.reward, 0), ap = rs.filter(([fm]) => isAp(fm)).reduce((s, [, c]) => s + c.reward, 0);
-  const pend = total - ap, cap = Math.max(budget, total), pct = v => (v / cap * 100) + '%';
-  $('meter').innerHTML = `<i style="width:${pct(ap)};background:var(--ok)"></i><i style="width:${pct(pend)};background:var(--warn)"></i>`;
-  $('meterLeg').innerHTML = `<span><i class="d od"></i>Onaylanan ${fmt(ap)} TL</span><span><i class="d" style="background:var(--warn)"></i>Bekleyen ${fmt(pend)} TL</span><span>Kalan ${fmt(budget - total)} TL</span>${total > budget ? '<span class="pill warn">Bütçe aşılıyor: teklifler sıraya alınır</span>' : ''}`;
-  const credit = rs.reduce((s, [, c]) => s + c.credit, 0), nad = farmers.filter(fm => farmCalc(fm, Y).status === 'nadas').length;
-  $('fKpis').innerHTML = [[fmt(credit), 'ton ödemeye esas'], [fmt(total ? total / credit : 0, 2) + ' TL', 'ton başına maliyet'], [`${rs.length}`, 'ödeme alacak çiftçi', 'g'], [`${nad}`, 'nadas incelemesi'], [`${appeals.size}`, 'itiraz']]
-    .map(([b, s, c]) => `<div class="kpi ${c || ''}"><b>${b}</b><span>${s}</span></div>`).join('');
-  $('fnTable').innerHTML = `<thead><tr><th>Çiftçi</th><th class="n mh">Ölçülen tasarruf, ton</th><th class="n">Ödemeye esas (%80)</th><th class="n">Ödül, TL</th><th>Ödeme</th><th></th></tr></thead><tbody>${rs.map(([fm, c]) => `<tr><td><b>${esc(fm.name)}</b>${appeals.has(fm.id) ? ' <span class="pill warn">itiraz</span>' : ''}</td><td class="n">${fmt(c.saved)}</td><td class="n">${fmt(c.credit)}</td><td class="n"><b>${fmt(c.reward)}</b></td><td>${inst.has(fm.id) ? 'Taksite' : 'Hesaba'}</td><td>${isAp(fm) ? '<span class="pill ok">Onaylandı</span>' : `<button class="btn-ok ap" data-id="${fm.id}">Onayla</button>`}</td></tr>`).join('')}</tbody>`;
-  $('fnTable').querySelectorAll('button.ap').forEach(b => b.addEventListener('click', () => { approved.add(+b.dataset.id); renderFund(); }));
-  $('approveAll').disabled = paidPast || !rs.some(([fm]) => !isAp(fm));
+
+// ---------- kalkınma ajansı ----------
+function renderTiers() {
+  $('tierTbl').innerHTML = `<thead><tr><th>Tasarruf en az</th><th>Kâr payının</th></tr></thead><tbody>${tiers.map(([t, p], i) =>
+    `<tr><td><input type="number" min="1" max="60" step="1" value="${t}" data-i="${i}" data-k="0" aria-label="Kademe ${i + 1} eşiği, yüzde"> %</td><td><input type="number" min="0" max="100" step="5" value="${p}" data-i="${i}" data-k="1" aria-label="Kademe ${i + 1} ödeme oranı, yüzde"> %</td></tr>`).join('')}</tbody>`;
+  $('tierTbl').querySelectorAll('input').forEach(inp => inp.addEventListener('change', () => { const v = +inp.value; if (isNaN(v)) return; tiers[+inp.dataset.i][+inp.dataset.k] = v; renderAgency(); }));
 }
-// ---------- 2. aşama: teklif usulü ----------
-let aBudget = 1000000, fTab = 'pilot';
-const hash = (n, k) => ((n * 2654435761 + k * 40503) >>> 0) % 1000 / 1000;
-function bids(y) {
-  // örnek teklifler: tasarruf edebilecek çiftçiler, kendi maliyetlerine göre fiyat ister; bazıları sözünü tutamaz
-  const out = [];
-  for (const fm of farmers) {
-    const c = farmCalc(fm, y), h1 = hash(fm.id, y), h2 = hash(fm.id, y + 7), h3 = hash(fm.id, y + 13);
-    if (c.status !== 'ok' && h1 > 0.2) continue;
-    let tons, pr;
-    if (c.status === 'ok') { tons = c.credit * (0.8 + 0.5 * h2); pr = 1.5 + 3.5 * h3; }
-    else { tons = c.da * (20 + 60 * h2); pr = 3 + 3 * h3; }
-    tons = Math.max(500, Math.round(tons / 100) * 100); pr = Math.min(6, Math.max(1.5, Math.round(pr * 4) / 4));
-    out.push({fm, tons, price: pr, need: tons * pr});
-  }
-  return out.sort((a, b) => a.price - b.price || b.tons - a.tons);
+function renderAgency() {
+  $('aYear').textContent = Y;
+  $('tabK').setAttribute('aria-selected', aTab === 'K'); $('tabS').setAttribute('aria-selected', aTab === 'S');
+  $('pK').hidden = aTab !== 'K'; $('pS').hidden = aTab !== 'S';
+  aTab === 'K' ? renderKont() : renderPay();
 }
-function renderAuction() {
-  const bs = bids(Y), paidPast = Y < years[years.length - 1];
-  let cum = 0, cutAt = -1;
-  bs.forEach((b, i) => { b.ok = cutAt < 0 && cum + b.need <= aBudget; if (b.ok) cum += b.need; else if (cutAt < 0) cutAt = i;
-    const c = farmCalc(b.fm, Y); b.meas = c.status === 'ok' ? c.credit : 0; b.pay = b.ok ? Math.min(b.meas, b.tons) * b.price : 0; });
-  const acc = bs.filter(b => b.ok), paid = acc.reduce((s, b) => s + b.pay, 0), got = acc.reduce((s, b) => s + Math.min(b.meas, b.tons), 0);
-  const cutPrice = acc.length ? acc[acc.length - 1].price : null, cap = Math.max(aBudget, 1), pc = v => Math.min(100, v / cap * 100) + '%';
-  $('aMeter').innerHTML = `<i style="width:${pc(paid)};background:var(--ok)"></i><i style="width:${pc(Math.max(0, cum - paid))};background:var(--warn)"></i>`;
-  $('aLeg').innerHTML = `<span><i class="d od"></i>Ödenen ${fmt(paid)} TL</span><span><i class="d" style="background:var(--warn)"></i>Ayrılıp ödenmeyen ${fmt(cum - paid)} TL</span><span>Ayrılmayan ${fmt(aBudget - cum)} TL</span>`;
-  $('aKpis').innerHTML = [[`${acc.length} / ${bs.length}`, 'teklif kabul edildi'], [cutPrice == null ? '–' : fmt(cutPrice, 2) + ' TL', 'kabul sınırı, TL/ton'], [fmt(got), 'ton tasarruf satın alındı', 'g'], [got ? fmt(paid / got, 2) + ' TL' : '–', 'ortalama, TL/ton']]
-    .map(([b, s, c]) => `<div class="kpi ${c || ''}"><b>${b}</b><span>${s}</span></div>`).join('');
-  $('aTable').innerHTML = `<thead><tr><th>Çiftçi</th><th class="n">Teklif, ton</th><th class="n">Fiyat, TL/ton</th><th class="n mh">Gereken, TL</th><th>Karar</th><th class="n">Ölçülen, ton</th><th class="n">Ödeme, TL</th></tr></thead><tbody>${bs.map((b, i) =>
-    `<tr class="${b.ok ? '' : 'rej'}${i === cutAt ? ' cut' : ''}"><td><b>${esc(b.fm.name)}</b></td><td class="n">${fmt(b.tons)}</td><td class="n">${fmt(b.price, 2)}</td><td class="n">${fmt(b.need)}</td><td>${b.ok ? '<span class="pill ok">Kabul</span>' : '<span class="pill no">Bütçe yetmedi</span>'}</td><td class="n">${b.ok ? fmt(b.meas) : '–'}</td><td class="n"><b>${b.ok ? fmt(b.pay) : '–'}</b></td></tr>`).join('')}</tbody>`;
+function renderKont() {
+  const K = kont(Y), cap = Math.max(budget, 1), pc = v => Math.min(100, v / cap * 100) + '%', n = needOf(Y);
+  $('kMeter').innerHTML = `<i style="width:${pc(K.cum)};background:var(--blue)"></i>`;
+  $('kLeg').innerHTML = `<span><i class="d el"></i>Ayrılan ${fmt(K.cum)} TL</span><span>Kalan ${fmt(budget - K.cum)} TL</span>`;
+  $('kKpis').innerHTML = kpis([[fmt(farmers.length), 'başvuru'], [fmt(K.ids.size), 'kontenjanda', 'g'], [fmt(farmers.length - K.ids.size), 'kontenjan dışı · selem sürüyor'], [n ? fmt(n) : '–', 'bitkinin ihtiyacı, ton/da']]);
+  const lim = kAll ? K.list : K.list.slice(0, Math.max(20, K.cut + 4));
+  $('kTable').innerHTML = `<thead><tr><th>Çiftçi</th><th class="n">Fazla sulama, ton/da</th><th class="n mh">Dekar</th><th class="n">En yüksek destek, TL</th><th class="mh">Öncelik</th><th>Karar</th></tr></thead><tbody>${lim.map((r, i) =>
+    `<tr class="${r.ok ? '' : 'rej'}${i === K.cut ? ' cut' : ''}"><td><b>${i + 1}. ${esc(r.fm.name)}</b></td><td class="n">${r.pot == null ? '–' : fmt(r.pot)}</td><td class="n">${fmt(r.fm.da)}</td><td class="n">${fmt(r.fm.c.kar)}</td><td>${tagChips(r.fm)}</td><td>${r.ok ? '<span class="pill ok">Kontenjanda</span>' : '<span class="pill no">Bütçe doldu</span>'}</td></tr>`).join('')}</tbody>`;
+  $('kMore').innerHTML = lim.length < K.list.length ? `<button id="kMoreBtn">Tümünü göster (${K.list.length})</button>` : '';
+  $('kMoreBtn')?.addEventListener('click', () => { kAll = true; renderKont(); });
 }
-function fundTab(t) {
-  fTab = t; $('fsPilot').setAttribute('aria-selected', t === 'pilot'); $('fsAuc').setAttribute('aria-selected', t === 'auc');
-  $('fPilot').hidden = t !== 'pilot'; $('fAuc').hidden = t !== 'auc'; t === 'pilot' ? renderFund() : renderAuction();
+function renderPay() {
+  const rs = farmers.map(fm => [fm, farmCalc(fm, Y)]).filter(([, c]) => c.inK);
+  const pay = rs.filter(([, c]) => c.destek > 0).sort((a, b) => b[1].destek - a[1].destek);
+  const total = pay.reduce((s, [, c]) => s + c.destek, 0), ap = pay.filter(([fm]) => isPaid(fm)).reduce((s, [, c]) => s + c.destek, 0);
+  const water = pay.reduce((s, [, c]) => s + c.saved, 0), cap = Math.max(budget, total, 1), pc = v => v / cap * 100 + '%';
+  $('sMeter').innerHTML = `<i style="width:${pc(ap)};background:var(--ok)"></i><i style="width:${pc(total - ap)};background:var(--warn)"></i>`;
+  $('sLeg').innerHTML = `<span><i class="d od"></i>Onaylanan ${fmt(ap)} TL</span><span><i class="d" style="background:var(--warn)"></i>Bekleyen ${fmt(total - ap)} TL</span><span>Kullanılmayan ${fmt(budget - total)} TL</span>${total > budget ? '<span class="pill warn">Ödemeler bütçeyi aşıyor</span>' : ''}`;
+  $('sKpis').innerHTML = kpis([[`${pay.length} / ${rs.length}`, 'kontenjanda tasarrufu doğrulanan', 'g'], [mn(total), 'ödenecek destek'], [fmt(water / 1000) + ' bin m³', 'doğrulanmış tasarruf'], [water ? fmt(total / water, 2) + ' TL' : '–', 'm³ başına maliyet']]);
+  $('sTable').innerHTML = `<thead><tr><th>Çiftçi</th><th class="n">Tasarruf</th><th>Kademe</th><th class="n mh">Kâr payı, TL</th><th class="n">Ödenecek, TL</th><th></th></tr></thead><tbody>${pay.map(([fm, c]) =>
+    `<tr><td><b>${esc(fm.name)}</b>${appeals.has(fm.id) ? ' <span class="pill warn">itiraz</span>' : ''}</td><td class="n">${pctTxt(c.pct)}</td><td>${tierName(c.frac)}</td><td class="n">${fmt(fm.c.kar)}</td><td class="n"><b>${fmt(c.destek)}</b></td><td>${isPaid(fm) ? '<span class="pill ok">Onaylandı</span>' : `<button class="btn-ok ap" data-id="${fm.id}">Onayla</button>`}</td></tr>`).join('') || '<tr><td colspan="6">Bu sezon kontenjanda tasarrufu doğrulanan çiftçi yok.</td></tr>'}</tbody>`;
+  $('sTable').querySelectorAll('button.ap').forEach(b => b.addEventListener('click', () => { approved.add(+b.dataset.id); renderPay(); }));
+  $('approveAll').disabled = !pay.some(([fm]) => !isPaid(fm));
+  const rev = farmers.map(fm => [fm, farmCalc(fm, Y)]).filter(([fm, c]) => c.status === 'nadas' || appeals.has(fm.id));
+  $('revList').innerHTML = rev.length ? `<ul class="revs">${rev.map(([fm, c]) => `<li><b>${esc(fm.name)}</b><span>${appeals.has(fm.id) ? 'İtiraz · danışman 10 gün içinde ziyaret' : 'Nadas parseli · danışman inceliyor'}</span></li>`).join('')}</ul>` : '<p class="note" style="margin:0">İnceleme bekleyen yok.</p>';
 }
+
 function renderOva() {
-  const yL = years[years.length - 1], b = D.basin[Y];
+  const b = D.basin[Y];
   const avg = ys => ys.map(y => D.basin[y].irr_km2).reduce((p, q) => p + q, 0) / ys.length, dA = (avg(years.slice(-3)) / avg(years.slice(0, 3)) - 1) * 100;
-  const heavy = y => D.fields.filter(g => (g.et[y] ?? 0) >= 550).length;
+  // "çok su" sınırı sabit değil: o yılın referans buharlaşmasıyla orantılı
+  const etoM = years.map(etoOf).reduce((p, q) => p + q, 0) / years.length, heavy = y => D.fields.filter(g => (g.et[y] ?? 0) >= 550 * etoOf(y) / etoM).length;
   $('ovaTitle').textContent = `Karapınar–Ereğli · ${Y}`;
-  $('ovaStats').innerHTML = [[fmt(b.irr_km2), 'km² sulanan alan'], [fmt(b.vol_hm3), 'milyon ton su'], [`${heavy(Y)} / ${D.fields.length}`, 'çok su kullanan tarla'], [`+%${fmt(dA)}`, 'alan, 2016–18 → 2024–26']]
+  $('ovaStats').innerHTML = [[fmt(b.irr_km2), 'km² sulanan alan'], [fmt(b.vol_hm3), 'milyon m³ su'], [`${heavy(Y)} / ${D.fields.length}`, 'çok su kullanan tarla'], [`+%${fmt(dA)}`, 'alan, 2016–18 → 2024–26']]
     .map(([v, s]) => `<div><b>${v}</b><span>${s}</span></div>`).join('');
   basinDraw(); ovaMap.draw(); ovaFieldCard();
 }
 function ovaFieldCard() {
   const f = ovaSel; if (!f) return; const r = calc(f, Y), fm = f.owner;
   $('ovaField').innerHTML = `<h2>Tarla ${f.id} · ${fmt(f.area_ha * 10)} dekar</h2><div class="minis"><div><b>${fmt(r.now)}</b><span>ton/da, ${Y}</span></div><div><b>${fmt(r.base)}</b><span>ton/da, başlangıç</span></div></div>
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">${pill(r.save == null ? 'veri' : r.fallow ? 'nadas' : r.save > 0 ? 'ok' : 'yok')}<button id="ovaOwner">${esc(fm.name)} →</button></div>`;
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">${pill(r.save == null ? 'veri' : r.fallow ? 'nadas' : r.pct >= tiers[0][0] ? 'ok' : 'yok')}<button id="ovaOwner">${esc(fm.name)} →</button></div>`;
   $('ovaOwner').addEventListener('click', () => { me = fm; location.hash = 'ciftci'; });
 }
 function basinBars(fig, key) {
@@ -670,7 +777,7 @@ function labelTable(t) {
 for (const t of document.querySelectorAll('table.m')) new MutationObserver(() => labelTable(t)).observe(t, {childList: true});
 
 // ---------- yönlendirme ----------
-const VIEWS = ['giris', 'ciftci', 'banka', 'fon', 'ova'];
+const VIEWS = ['giris', 'ciftci', 'banka', 'ajans', 'ova'];
 function route() {
   const h = location.hash.slice(1), cur = VIEWS.includes(h) ? h : 'giris';
   for (const v of VIEWS) $('v-' + v).hidden = v !== cur;
@@ -680,7 +787,7 @@ function route() {
   try {
     if (cur === 'ciftci') { $('farmerSel').value = me.id; renderFarmer(); }
     if (cur === 'banka') renderBank();
-    if (cur === 'fon') fundTab(fTab);
+    if (cur === 'ajans') { renderTiers(); renderAgency(); }
     if (cur === 'ova') { renderOva(); }
     if (cur === 'giris') startMap.draw();
   } catch (e) { showErr(e); }
@@ -703,9 +810,11 @@ async function init() {
   Y = years[years.length - 1];
   $('yearSel').innerHTML = years.filter(y => y >= years[0] + 3).map(y => `<option${y === Y ? ' selected' : ''}>${y}</option>`).join('');
   farmers = buildFarmers();
-  // varsayılan çiftçi: tasarruf edenler arasında ortanca kazançlı olan
-  const okF = farmers.map(fm => [fm, farmCalc(fm, Y)]).filter(([fm, c]) => c.status === 'ok' && fm.fields.length >= 2).sort((a, b) => a[1].reward - b[1].reward);
-  me = okF.length ? okF[Math.floor(okF.length / 2)][0] : farmers[0];
+  // varsayılan çiftçi (rapordaki örnek gibi): kontenjanda, tasarrufu doğrulanmış, ¾ kademede
+  const inner = fm => fm.fields.every(f => f.bb[1] > D.meta.H * 0.2 && f.bb[3] < D.meta.H * 0.85 && f.bb[0] > D.meta.W * 0.1 && f.bb[2] < D.meta.W * 0.9);
+  const cand = farmers.map(fm => [fm, farmCalc(fm, Y)]).filter(([fm, c]) => c.destek > 0 && inner(fm)).sort((a, b) => Math.abs(a[1].pct - 17) - Math.abs(b[1].pct - 17));
+  me = cand.length ? cand[0][0] : farmers[0];
+  if (cand.length && !me.name.startsWith('Ahmet')) { me.name = 'Ahmet Y.'; me.tags = ['Kooperatif']; }
   $('farmerSel').innerHTML = [...farmers].sort((a, b) => a.name.localeCompare(b.name, 'tr')).map(fm => `<option value="${fm.id}">${esc(fm.name)} · ${fm.town}</option>`).join('');
   $('loading').remove();
   route();
@@ -732,13 +841,10 @@ $('play').addEventListener('click', () => {
 });
 $('yearSel').addEventListener('change', e => { Y = +e.target.value; refresh(); });
 $('farmerSel').addEventListener('change', e => { me = farmers.find(f => f.id === +e.target.value); renderFarmer(); farmMap.draw(); });
-$('toInst').addEventListener('change', e => { e.target.checked ? inst.add(me.id) : inst.delete(me.id); renderFarmer(); });
 $('reportBtn').addEventListener('click', () => { $('reportCard').hidden = !$('reportCard').hidden; if (!$('reportCard').hidden) report(); });
-$('approveAll').addEventListener('click', () => { farmers.forEach(fm => { if (farmCalc(fm, Y).status === 'ok') approved.add(fm.id); }); renderFund(); });
-$('budgetIn').addEventListener('input', e => { budget = +e.target.value || 0; renderFund(); });
-$('fsPilot').addEventListener('click', () => fundTab('pilot')); $('fsAuc').addEventListener('click', () => fundTab('auc'));
-$('aBudgetIn').addEventListener('input', e => { aBudget = +e.target.value || 0; renderAuction(); });
-$('priceIn').addEventListener('input', e => { price = +e.target.value || 0; renderFund(); });
+$('approveAll').addEventListener('click', () => { farmers.forEach(fm => { if (farmCalc(fm, Y).destek > 0) approved.add(fm.id); }); renderPay(); });
+$('budgetIn').addEventListener('input', e => { budget = Math.max(0, +e.target.value || 0); kAll = false; renderAgency(); });
+$('tabK').addEventListener('click', () => { aTab = 'K'; renderAgency(); }); $('tabS').addEventListener('click', () => { aTab = 'S'; renderAgency(); });
 const openHow = () => { $('howDlg').hidden = false; $('howClose').focus(); }, closeHow = () => { $('howDlg').hidden = true; $('howBtn').focus(); };
 $('howBtn').addEventListener('click', openHow); $('howClose').addEventListener('click', closeHow);
 $('howDlg').addEventListener('click', e => { if (e.target === $('howDlg')) closeHow(); });
