@@ -274,7 +274,7 @@ button:active:not(:disabled){transform:scale(.97)}
 .rows .hl b{color:var(--ok);font-size:26px}
 .rows .pill{margin-left:4px;vertical-align:1px}
 .tierbar{margin:4px 0 30px}
-.tb-h{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;margin-bottom:6px}.tb-h b{font:800 20px Archivo,sans-serif}.tb-h b.okc{color:var(--ok)}
+.tb-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;margin-bottom:6px}.tb-h span{min-width:0}.tb-h b{flex:none}.tb-h b{font:800 20px Archivo,sans-serif}.tb-h b.okc{color:var(--ok)}
 .tb{position:relative;height:12px;border-radius:6px;background:var(--line)}
 .tb>span{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--ok)}
 .tb i{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.55}
@@ -285,21 +285,26 @@ button:active:not(:disabled){transform:scale(.97)}
 .chip{display:inline-block;font-size:11.5px;font-weight:700;border-radius:10px;padding:2px 8px;background:var(--soft);color:var(--blue);margin:1px 4px 1px 0}
 .tiers{width:auto}.tiers td,.tiers th{padding:5px 10px 5px 0;border:0}.tiers input{width:64px;min-height:34px;padding:0 8px}
 .revs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}.revs li{display:flex;flex-direction:column;background:var(--soft);border-radius:10px;padding:8px 10px;font-size:14px}.revs span{font-size:12.5px;color:var(--mute)}
-.flowwrap{overflow-x:auto;margin:0 -4px}
+.flowwrap{margin:0 -4px}
+.flowwrap .flow-m{display:none}
 .flowsteps.five{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:12px}
 .tierline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .tierline span{background:var(--soft);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--mute)}.tierline b{display:block;font:800 16px Archivo,sans-serif;color:var(--ok)}
 tr.cut td{border-top:2px dashed var(--red)}
 @media(max-width:720px){
-  .flowwrap svg{min-width:680px}
-  .flowwrap::after{content:"Şemayı yana kaydırın →";display:block;font-size:12px;color:var(--mute);padding:2px 4px 0}
-  .flowsteps.five{display:flex}
+  .flowwrap .flow-d{display:none}
+  .flowwrap .flow-m{display:block;max-width:440px;margin:0 auto}
+  .flowsteps.five{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin:12px 0}
+  .flowsteps.five li{flex:none;display:flex;gap:8px;align-items:baseline;padding:9px 10px 9px 42px;font-size:14px}
+  .flowsteps.five li::before{top:8px}
+  .flowsteps.five li b{flex:0 0 84px}
   .tierline{grid-template-columns:repeat(2,minmax(0,1fr))}
   .rows .hl b{font-size:22px}
   .rows b{font-size:17px}
   table.m tr.cut::before{content:"Bütçe burada doldu ↓"}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:720px){.mhint{display:inline}.dhint{display:none}}
 </style>
 </head>
 <body>
@@ -726,7 +731,7 @@ Uyduyla doğrulanmış su tasarrufu: ${fmt(S.water)} m³ (${S.ok.length} çiftç
 Kalkınma ajansı kâr payı desteği: ${fmt(S.aid)} TL (kontenjan ${kont(Y).ids.size} çiftçi)
 Ekipman finansmanı: ${eq} çiftçi (damla sulama, güneş enerjili pompa)
 Ölçüm: Landsat 8/9 + ERA5 · Turkuaz Havza ölçüm platformu`;
-  $('reportCard').innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h2 style="margin:0">Kalkınma ajansı ve kaynak sağlayıcılar için</h2><button id="copyRep">Kopyala</button></div><pre style="white-space:pre-wrap;font:14px/1.6 'Source Sans 3',sans-serif;margin:10px 0 0">${esc(txt)}</pre>`;
+  $('reportCard').innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h2 style="margin:0">Kalkınma ajansı ve kaynak sağlayıcılar için</h2><button id="copyRep">Kopyala</button></div><pre style="white-space:pre-wrap;font:14px/1.6 'Source Sans 3',sans-serif;margin:10px 0 0">${esc(txt)}</pre>`;
   $('copyRep').addEventListener('click', async () => { try { await navigator.clipboard.writeText(txt); $('copyRep').textContent = 'Kopyalandı'; } catch (e) { $('copyRep').textContent = 'Kopyalanamadı'; } });
 }
 

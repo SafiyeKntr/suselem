@@ -274,7 +274,7 @@ button:active:not(:disabled){transform:scale(.97)}
 .rows .hl b{color:var(--ok);font-size:26px}
 .rows .pill{margin-left:4px;vertical-align:1px}
 .tierbar{margin:4px 0 30px}
-.tb-h{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;margin-bottom:6px}.tb-h b{font:800 20px Archivo,sans-serif}.tb-h b.okc{color:var(--ok)}
+.tb-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;margin-bottom:6px}.tb-h span{min-width:0}.tb-h b{flex:none}.tb-h b{font:800 20px Archivo,sans-serif}.tb-h b.okc{color:var(--ok)}
 .tb{position:relative;height:12px;border-radius:6px;background:var(--line)}
 .tb>span{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--ok)}
 .tb i{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.55}
@@ -285,21 +285,26 @@ button:active:not(:disabled){transform:scale(.97)}
 .chip{display:inline-block;font-size:11.5px;font-weight:700;border-radius:10px;padding:2px 8px;background:var(--soft);color:var(--blue);margin:1px 4px 1px 0}
 .tiers{width:auto}.tiers td,.tiers th{padding:5px 10px 5px 0;border:0}.tiers input{width:64px;min-height:34px;padding:0 8px}
 .revs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}.revs li{display:flex;flex-direction:column;background:var(--soft);border-radius:10px;padding:8px 10px;font-size:14px}.revs span{font-size:12.5px;color:var(--mute)}
-.flowwrap{overflow-x:auto;margin:0 -4px}
+.flowwrap{margin:0 -4px}
+.flowwrap .flow-m{display:none}
 .flowsteps.five{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:12px}
 .tierline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .tierline span{background:var(--soft);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--mute)}.tierline b{display:block;font:800 16px Archivo,sans-serif;color:var(--ok)}
 tr.cut td{border-top:2px dashed var(--red)}
 @media(max-width:720px){
-  .flowwrap svg{min-width:680px}
-  .flowwrap::after{content:"Şemayı yana kaydırın →";display:block;font-size:12px;color:var(--mute);padding:2px 4px 0}
-  .flowsteps.five{display:flex}
+  .flowwrap .flow-d{display:none}
+  .flowwrap .flow-m{display:block;max-width:440px;margin:0 auto}
+  .flowsteps.five{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin:12px 0}
+  .flowsteps.five li{flex:none;display:flex;gap:8px;align-items:baseline;padding:9px 10px 9px 42px;font-size:14px}
+  .flowsteps.five li::before{top:8px}
+  .flowsteps.five li b{flex:0 0 84px}
   .tierline{grid-template-columns:repeat(2,minmax(0,1fr))}
   .rows .hl b{font-size:22px}
   .rows b{font-size:17px}
   table.m tr.cut::before{content:"Bütçe burada doldu ↓"}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:720px){.mhint{display:inline}.dhint{display:none}}
 </style>
 </head>
 <body>
@@ -402,7 +407,7 @@ tr.cut td{border-top:2px dashed var(--red)}
 <div class="dlg" id="howDlg" hidden role="dialog" aria-modal="true" aria-labelledby="howT"><div class="box">
   <button class="close" id="howClose" aria-label="Kapat">✕</button>
   <h2 id="howT">Nasıl çalışır?</h2>
-  <div class="flowwrap"><svg viewBox="0 0 1000 486" role="img" aria-labelledby="flowT">
+  <div class="flowwrap"><svg class="flow-d" viewBox="0 0 1000 486" role="img" aria-labelledby="flowT">
       <title id="flowT">Turkuaz Havza çalışma modeli: 7 taraf, 9 akış</title>
       <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
       <g font-family="Source Sans 3, sans-serif" font-size="15.5" fill="currentColor" style="color:var(--mute)">
@@ -436,6 +441,38 @@ tr.cut td{border-top:2px dashed var(--red)}
         <rect x="398" y="198" width="204" height="106" rx="14" fill="#1d7a4f"/><text x="500" y="246" fill="#fff" font-size="21" font-weight="800">Çiftçi</text><text x="500" y="270" fill="#d9f5e7" font-size="13.5">az su isteyen ürün</text>
         <rect x="738" y="198" width="232" height="106" rx="14" fill="var(--soft)" stroke="#1d7a4f" stroke-width="2"/><text x="854" y="244" fill="var(--deep)" font-size="19" font-weight="800">Kalkınma ajansı</text><text x="854" y="268" fill="var(--mute)" font-size="13.5">pilotta MEVKA</text>
         <rect x="30" y="406" width="232" height="60" rx="12" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><text x="146" y="433" fill="var(--ink)" font-size="16" font-weight="700">Ürünün alıcısı</text><text x="146" y="453" fill="var(--mute)" font-size="13.5">bakliyat / un fabrikası, TMO</text>
+      </g>
+    </svg><svg class="flow-m" viewBox="0 0 360 478" role="img" aria-labelledby="flowTm">
+      <title id="flowTm">Turkuaz Havza çalışma modeli: 7 taraf, 9 akış</title>
+      <defs><marker id="arm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <g font-family="Source Sans 3, sans-serif" font-size="12" fill="currentColor" style="color:var(--mute)">
+        <g stroke="currentColor" stroke-width="1.6" fill="none" marker-end="url(#arm)">
+          <path d="M90 62 V115"/>
+          <path d="M270 62 V115"/>
+          <path d="M120 183 L149 258" marker-start="url(#arm)"/>
+          <path d="M240 183 L211 258"/>
+          <path d="M30 183 V389"/>
+          <path d="M250 391 L226 332"/>
+          <path d="M342 391 V185"/>
+          <path d="M270 445 V469 H5 V36 H8"/>
+        </g>
+        <text x="98" y="86">uzun vadeli</text><text x="98" y="100">yeşil kaynak</text>
+        <text x="278" y="86">yıllık</text><text x="278" y="100">bütçe</text>
+        <text x="126" y="215" text-anchor="end">↓ peşin ödeme</text><text x="126" y="231" text-anchor="end">↑ hasatta ürün</text>
+        <text x="234" y="215" fill="var(--ok)" font-weight="700">kâr payı</text><text x="234" y="230" fill="var(--ok)" font-weight="700">desteği</text>
+        <text x="38" y="355">ürünü sabit</text><text x="38" y="370">fiyatla satar</text>
+        <text x="258" y="358">suyu</text><text x="258" y="372">ölçer</text>
+        <text transform="translate(353 288) rotate(-90)" text-anchor="middle">doğrulanmış tasarruf</text>
+        <text x="140" y="463" text-anchor="middle">etki raporu</text>
+      </g>
+      <g font-family="Archivo, sans-serif" text-anchor="middle">
+        <rect x="10" y="10" width="160" height="52" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="1.6"/><text x="90" y="32" fill="var(--ink)" font-size="13.5" font-weight="700">Kalkınma bankası</text><text x="90" y="50" fill="var(--mute)" font-size="11">EBRD, İKB grubu</text>
+        <rect x="190" y="10" width="160" height="52" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="1.6"/><text x="270" y="32" fill="var(--ink)" font-size="13.5" font-weight="700">Ajansın kaynağı</text><text x="270" y="50" fill="var(--mute)" font-size="11">bakanlık bütçesi, fonlar</text>
+        <rect x="10" y="117" width="160" height="66" rx="12" fill="var(--soft)" stroke="#1f6fc5" stroke-width="1.6"/><text x="90" y="146" fill="var(--deep)" font-size="15.5" font-weight="800">Vakıf Katılım</text><text x="90" y="166" fill="var(--mute)" font-size="11">selem · ekipman</text>
+        <rect x="190" y="117" width="160" height="66" rx="12" fill="var(--soft)" stroke="#1d7a4f" stroke-width="1.6"/><text x="270" y="146" fill="var(--deep)" font-size="15.5" font-weight="800">Kalkınma ajansı</text><text x="270" y="166" fill="var(--mute)" font-size="11">pilotta MEVKA</text>
+        <rect x="95" y="260" width="170" height="70" rx="12" fill="#1d7a4f"/><text x="180" y="293" fill="#fff" font-size="18" font-weight="800">Çiftçi</text><text x="180" y="314" fill="#d9f5e7" font-size="11.5">az su isteyen ürün</text>
+        <rect x="10" y="391" width="160" height="54" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="1.6"/><text x="90" y="414" fill="var(--ink)" font-size="13.5" font-weight="700">Ürünün alıcısı</text><text x="90" y="432" fill="var(--mute)" font-size="11">fabrika, TMO</text>
+        <rect x="190" y="391" width="160" height="54" rx="10" fill="#0d2131"/><text x="270" y="414" fill="#fff" font-size="13.5" font-weight="700">Uydu ölçüm</text><text x="270" y="432" fill="#8fd0ff" font-size="11">platformu</text>
       </g>
     </svg></div>
 
@@ -763,7 +800,7 @@ Uyduyla doğrulanmış su tasarrufu: ${fmt(S.water)} m³ (${S.ok.length} çiftç
 Kalkınma ajansı kâr payı desteği: ${fmt(S.aid)} TL (kontenjan ${kont(Y).ids.size} çiftçi)
 Ekipman finansmanı: ${eq} çiftçi (damla sulama, güneş enerjili pompa)
 Ölçüm: Landsat 8/9 + ERA5 · Turkuaz Havza ölçüm platformu`;
-  $('reportCard').innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h2 style="margin:0">Kalkınma ajansı ve kaynak sağlayıcılar için</h2><button id="copyRep">Kopyala</button></div><pre style="white-space:pre-wrap;font:14px/1.6 'Source Sans 3',sans-serif;margin:10px 0 0">${esc(txt)}</pre>`;
+  $('reportCard').innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h2 style="margin:0">Kalkınma ajansı ve kaynak sağlayıcılar için</h2><button id="copyRep">Kopyala</button></div><pre style="white-space:pre-wrap;font:14px/1.6 'Source Sans 3',sans-serif;margin:10px 0 0">${esc(txt)}</pre>`;
   $('copyRep').addEventListener('click', async () => { try { await navigator.clipboard.writeText(txt); $('copyRep').textContent = 'Kopyalandı'; } catch (e) { $('copyRep').textContent = 'Kopyalanamadı'; } });
 }
 
