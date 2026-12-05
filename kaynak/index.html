@@ -29,6 +29,8 @@ input{min-height:40px;padding:0 10px;border-radius:8px;border:1px solid var(--li
 button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .btn-p{background:var(--blue);border-color:var(--blue);color:#fff}
 .btn-ok{background:var(--ok);border-color:var(--ok);color:#fff}
+button:disabled{opacity:.5;cursor:default;filter:saturate(.3)}
+.btn-ok:disabled{background:transparent;color:var(--ok);border-color:var(--line);opacity:1;filter:none}
 /* top bar */
 .top{position:sticky;top:0;z-index:30;background:var(--bar);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:8px max(2vw,12px)}
 .brand{display:flex;align-items:center;gap:9px;font:800 19px Archivo,sans-serif;color:#fff;text-decoration:none}
@@ -746,7 +748,8 @@ function renderPay() {
   $('sTable').innerHTML = `<thead><tr><th>Çiftçi</th><th class="n">Tasarruf</th><th>Kademe</th><th class="n mh">Kâr payı, TL</th><th class="n">Ödenecek, TL</th><th></th></tr></thead><tbody>${pay.map(([fm, c]) =>
     `<tr><td><b>${esc(fm.name)}</b>${appeals.has(fm.id) ? ' <span class="pill warn">itiraz</span>' : ''}</td><td class="n">${pctTxt(c.pct)}</td><td>${tierName(c.frac)}</td><td class="n">${fmt(fm.c.kar)}</td><td class="n"><b>${fmt(c.destek)}</b></td><td>${isPaid(fm) ? '<span class="pill ok">Onaylandı</span>' : `<button class="btn-ok ap" data-id="${fm.id}">Onayla</button>`}</td></tr>`).join('') || '<tr><td colspan="6">Bu sezon kontenjanda tasarrufu doğrulanan çiftçi yok.</td></tr>'}</tbody>`;
   $('sTable').querySelectorAll('button.ap').forEach(b => b.addEventListener('click', () => { approved.add(+b.dataset.id); renderPay(); }));
-  $('approveAll').disabled = !pay.some(([fm]) => !isPaid(fm));
+  const pend = pay.filter(([fm]) => !isPaid(fm)).length;
+  $('approveAll').disabled = !pend; $('approveAll').textContent = pend ? `Tümünü onayla (${pend})` : pay.length ? '✓ Hepsi onaylandı' : 'Onay bekleyen yok';
   const rev = farmers.map(fm => [fm, farmCalc(fm, Y)]).filter(([fm, c]) => c.status === 'nadas' || appeals.has(fm.id));
   $('revList').innerHTML = rev.length ? `<ul class="revs">${rev.map(([fm, c]) => `<li><b>${esc(fm.name)}</b><span>${appeals.has(fm.id) ? 'İtiraz · danışman 10 gün içinde ziyaret' : 'Nadas parseli · danışman inceliyor'}</span></li>`).join('')}</ul>` : '<p class="note" style="margin:0">İnceleme bekleyen yok.</p>';
 }
