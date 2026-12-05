@@ -30,7 +30,7 @@ Telefonda bir uygulama gibi, bilgisayarda bir panel gibi çalışan web platform
 | **Kalkınma ajansı** | Ajans program ekibi | *Şubat · Kontenjan:* yıllık bütçe, kademeli oranlar, tasarruf potansiyeline göre sıralı başvurular ve bütçe sınırı. *Kasım · Sonuç ve ödeme:* doğrulanan çiftçiler, kademe, ödenecek kâr payı, m³ başına maliyet, tek tek ya da toplu onay, nadas ve itiraz incelemesi |
 | **Ova** | Kamu ve havza yönetimi | 2016–2026 su tüketimi haritası ("Su" katmanı kapatılınca uydu görüntüsü), tarlalar, obruklar, yıllar animasyonu, sulanan alan ve harcanan su grafikleri |
 
-Sağ üstteki **Sezon** seçiciyle 2019–2026 arasındaki yıllar gezilebilir. Ajans ekranında bütçeyi ya da kademeleri değiştirince kontenjan ve ödemeler anında yeniden hesaplanır.
+Çiftçi, Banka ve Kalkınma ajansı ekranlarında başlığın yanındaki **Sezon** seçiciyle 2019–2026 sezonları gezilebilir (seçilen sezon ekranlar arasında korunur; tasarruf hesabı önceki üç yıla dayandığı için ilk sezon 2019). Ova ekranında haritanın üstündeki yıl düğmeleriyle 2016–2026 arası gezilir ya da ▶ ile oynatılır. Ajans ekranında bütçeyi ya da kademeleri değiştirince kontenjan ve ödemeler anında yeniden hesaplanır.
 
 ## Veriler: hangisi gerçek, hangisi örnek?
 

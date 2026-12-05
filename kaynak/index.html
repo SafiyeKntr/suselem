@@ -253,11 +253,24 @@ button:active:not(:disabled){transform:scale(.97)}
 }
 .mhint{display:none}
 
+.ysel{font:700 14px "Source Sans 3",sans-serif;color:var(--blue);background:var(--soft);border:1.5px solid var(--blue);border-radius:16px;min-height:32px;padding:0 6px 0 10px;margin:0 2px;cursor:pointer}
+.vctl{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.vctl label{display:flex;flex-direction:column;gap:4px}.vctl .ysel{min-height:42px;border-radius:10px;font-size:15px}
+.ystrip{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.ystrip #play{flex:none;width:40px;min-height:36px;padding:0;border-radius:18px;font-size:14px}
+#ovaYears{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}#ovaYears::-webkit-scrollbar{display:none}
+#ovaYears button{flex:1 0 auto;min-height:36px;padding:0 10px;border-radius:18px;font-size:13.5px;font-weight:700;background:var(--soft);border:0;color:var(--mute)}
+#ovaYears button[aria-pressed=true]{background:var(--deep);color:#fff}
+.view.flash .card b,.view.flash .kpi b,.view.flash .minis b,.view.flash td{animation:yfl .8s ease}
+@keyframes yfl{0%{opacity:.1}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.view.flash .card b,.view.flash .kpi b,.view.flash .minis b,.view.flash td{animation:none}}
+@media(max-width:720px){.vctl{width:100%}.vctl label{flex:1}.vctl label:first-child{flex:0 0 auto}#ovaYears button{flex:none}}
+
 .o6{order:6}
 .rows{display:grid;gap:0;margin:6px 0 12px}
 .rows>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
 .rows>div:last-child{border-bottom:0}
-.rows b{font:800 19px Archivo,sans-serif;white-space:nowrap}
+.rows b{font:800 19px Archivo,sans-serif;white-space:nowrap;flex:none}
+.rows>div>span{min-width:0;flex:1}
 .rows .hl b{color:var(--ok);font-size:26px}
 .rows .pill{margin-left:4px;vertical-align:1px}
 .tierbar{margin:4px 0 30px}
@@ -282,7 +295,8 @@ tr.cut td{border-top:2px dashed var(--red)}
   .flowwrap::after{content:"Şemayı yana kaydırın →";display:block;font-size:12px;color:var(--mute);padding:2px 4px 0}
   .flowsteps.five{display:flex}
   .tierline{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .rows .hl b{font-size:24px}
+  .rows .hl b{font-size:22px}
+  .rows b{font-size:17px}
   table.m tr.cut::before{content:"Bütçe burada doldu ↓"}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -294,7 +308,7 @@ tr.cut td{border-top:2px dashed var(--red)}
 <header class="top">
   <a class="brand" href="#giris" aria-label="Turkuaz Havza başlangıç"><svg width="24" height="24" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2C9 8 5 12 5 16.5a8 8 0 0 0 16 0C21 12 17 8 13 2z" fill="#2ec4b6"/><path d="M9.5 17a3.5 3.5 0 0 0 3.5 3.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Turkuaz Havza</a>
   <nav class="roles" aria-label="Rol"><a href="#ciftci">Çiftçi</a><a href="#banka">Banka</a><a href="#ajans">Kalkınma ajansı</a><a href="#ova">Ova</a></nav>
-  <div class="season"><span class="demo-tag" title="Uydu ölçümleri gerçek Landsat verisi; çiftçi adları, sözleşmeler ve tutarlar örnektir">Prototip · örnek kullanıcılar</span><label for="yearSel">Sezon</label><select id="yearSel"></select></div>
+  <div class="season"><span class="demo-tag" title="Uydu ölçümleri gerçek Landsat verisi; çiftçi adları, sözleşmeler ve tutarlar örnektir">Prototip · örnek kullanıcılar</span></div>
 </header>
 
 <main>
@@ -315,7 +329,7 @@ tr.cut td{border-top:2px dashed var(--red)}
 
 <section class="view" id="v-ciftci" hidden>
   <div class="vh"><div><h1 id="fName">–</h1><div class="sub" id="fSub"></div></div>
-    <label class="note">Örnek çiftçi <select id="farmerSel" aria-label="Örnek çiftçi seç"></select></label></div>
+    <div class="vctl"><label class="note">Sezon <select class="ysel" aria-label="Sezon"></select></label><label class="note">Örnek çiftçi <select id="farmerSel" aria-label="Örnek çiftçi seç"></select></label></div></div>
   <div class="farm">
     <div class="grid">
       <div class="card earn o1" id="earnCard"></div>
@@ -332,7 +346,7 @@ tr.cut td{border-top:2px dashed var(--red)}
 </section>
 
 <section class="view" id="v-banka" hidden>
-  <div class="vh"><div><h1>Selem portföyü</h1><div class="sub">Vakıf Katılım · Karapınar–Ereğli pilotu · <span id="bYear"></span> sezonu</div></div>
+  <div class="vh"><div><h1>Selem portföyü</h1><div class="sub">Vakıf Katılım · Karapınar–Ereğli pilotu · <select class="ysel" aria-label="Sezon"></select> sezonu</div></div>
     <button class="btn-p" id="reportBtn">Etki raporu</button></div>
   <div class="kpis" id="bKpis"></div>
   <div class="card" id="reportCard" hidden></div>
@@ -340,7 +354,7 @@ tr.cut td{border-top:2px dashed var(--red)}
 </section>
 
 <section class="view" id="v-ajans" hidden>
-  <div class="vh"><div><h1>Kâr payı desteği programı</h1><div class="sub">Mevlana Kalkınma Ajansı · <span id="aYear"></span> sezonu</div></div>
+  <div class="vh"><div><h1>Kâr payı desteği programı</h1><div class="sub">Mevlana Kalkınma Ajansı · <select class="ysel" aria-label="Sezon"></select> sezonu</div></div>
     <div class="seg" role="tablist" aria-label="Program adımı"><button role="tab" id="tabK" aria-selected="true"><small>Şubat</small>Kontenjan</button><button role="tab" id="tabS" aria-selected="false"><small>Kasım</small>Sonuç ve ödeme</button></div></div>
   <div id="pK">
     <div class="budget">
@@ -366,8 +380,9 @@ tr.cut td{border-top:2px dashed var(--red)}
 <section class="view" id="v-ova" hidden>
   <div class="basin">
     <div class="card o1" style="padding:10px">
+      <div class="ystrip" role="group" aria-label="Yıl"><button id="play" aria-label="Yılları oynat">▶</button><div id="ovaYears"></div></div>
       <div class="mapbox" id="ovaMap">
-        <div class="ctrl"><label title="Kapatınca uydu görüntüsü görünür; yakınlaşınca yüksek çözünürlüklü"><input type="checkbox" id="lyrEt" checked> Su</label><label><input type="checkbox" id="lyrFld" checked> Tarlalar</label><label><input type="checkbox" id="lyrObr" checked> Obruklar</label><button id="play">▶ Yıllar</button></div>
+        <div class="ctrl"><label title="Kapatınca uydu görüntüsü görünür; yakınlaşınca yüksek çözünürlüklü"><input type="checkbox" id="lyrEt" checked> Su</label><label><input type="checkbox" id="lyrFld" checked> Tarlalar</label><label><input type="checkbox" id="lyrObr" checked> Obruklar</label></div>
         <div class="zoom"><button id="zin" aria-label="Yakınlaştır">+</button><button id="zout" aria-label="Uzaklaştır">−</button><button id="zfit" aria-label="Tümünü göster" style="font-size:14px">⤢</button></div>
         <div class="leg">ton/dekar <span>300</span><span class="ramp"></span><span>1.000</span> <span class="dot"></span> obruk</div>
         <div class="tip" id="tip"></div>
@@ -418,7 +433,7 @@ const CROPS = {
   arpa: {ad: 'Arpa', verim: 0.50, fiyat: 12000, alici: 'TMO'}};
 let tiers = [[10, 50], [15, 75], [20, 100]];
 
-let bFilter = 'all', bAll = false, kAll = false, D, years = [], Y, et = {}, etCanvas = {}, rgbImg = null, farmers = [], me = null, budget = 12000000, aTab = 'K';
+let oY = 0, cur = 'giris', bFilter = 'all', bAll = false, kAll = false, D, years = [], Y, et = {}, etCanvas = {}, rgbImg = null, farmers = [], me = null, budget = 12000000, aTab = 'K';
 const approved = new Set(), appeals = new Set();
 const hash = (n, k) => ((n * 2654435761 + k * 40503) >>> 0) % 1000 / 1000;
 
@@ -576,8 +591,8 @@ function MapView(box, o) {
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#1a2127'; ctx.fillRect(0, 0, cv.width, cv.height);
     ctx.setTransform(dpr * s, 0, 0, dpr * s, dpr * x, dpr * y);
     if (rgbImg) { ctx.imageSmoothingEnabled = true; ctx.drawImage(rgbImg, 0, 0, m.W, m.H); }
-    const etOn = (o.et ? o.et() : true) && etCanvas[Y], photo = o.interactive && !etOn && drawTiles(ctx, v);
-    if (etOn) { ctx.imageSmoothingEnabled = o.smooth || s / v.s0 < 3; ctx.drawImage(etCanvas[Y], 0, 0, et[Y].w * 2, et[Y].h * 2); }
+    const yr = o.year ? o.year() : Y, etOn = (o.et ? o.et() : true) && etCanvas[yr], photo = o.interactive && !etOn && drawTiles(ctx, v);
+    if (etOn) { ctx.imageSmoothingEnabled = o.smooth || s / v.s0 < 3; ctx.drawImage(etCanvas[yr], 0, 0, et[yr].w * 2, et[yr].h * 2); }
     ctx.lineJoin = 'round';
     for (const f of D.fields) { const st = o.style ? o.style(f) : {c: 'rgba(255,255,255,.75)', w: 1}; if (!st) continue;
       ctx.beginPath(); f.poly.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath();
@@ -612,8 +627,8 @@ function MapView(box, o) {
       if (drag) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true; if (drag.moved) { v.x = drag.vx + dx; v.y = drag.vy + dy; clamp(); draw(); if (tip) tip.style.display = 'none'; return; } }
       if (!tip) return; const [gx, gy, px, py] = toGrid(e), f = hit(gx, gy);
       const ob = (D.obIn || []).find(q => Math.hypot(q.px[0] - gx, q.px[1] - gy) < 7 / v.s);
-      const e2 = et[Y]; let val = NaN; if (e2) { const cx = Math.floor(gx / 2), cy = Math.floor(gy / 2); if (cx >= 0 && cy >= 0 && cx < e2.w && cy < e2.h) val = e2.v[cy * e2.w + cx]; }
-      const t = ob ? `${esc(ob.name)} · ${ob.year}` : f ? `Tarla ${f.id} · ${fmt(f.et[Y])} ton/da` : isNaN(val) ? '' : `${fmt(val)} ton/da`;
+      const yr = o.year ? o.year() : Y, e2 = et[yr]; let val = NaN; if (e2) { const cx = Math.floor(gx / 2), cy = Math.floor(gy / 2); if (cx >= 0 && cy >= 0 && cx < e2.w && cy < e2.h) val = e2.v[cy * e2.w + cx]; }
+      const t = ob ? `${esc(ob.name)} · ${ob.year}` : f ? `Tarla ${f.id} · ${fmt(f.et[yr])} ton/da` : isNaN(val) ? '' : `${fmt(val)} ton/da`;
       if (!t) { tip.style.display = 'none'; return; } tip.innerHTML = t; tip.style.display = 'block';
       tip.style.left = Math.min(px + 12, v.w - tip.offsetWidth - 6) + 'px'; tip.style.top = Math.max(py - 30, 4) + 'px'; cv.style.cursor = f ? 'pointer' : '';
     });
@@ -625,6 +640,8 @@ function MapView(box, o) {
   return {draw, fit, zoomAt, v, setFocus(b) { focus = b; if (D) { fit(); draw(); } }};
 }
 
+const seasonYears = () => years.filter(y => y >= years[0] + 3);
+function flash(id) { const el = $(id); if (!el) return; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
 // ---------- görünümler ----------
 let startMap, farmMap, ovaMap, ovaSel = null;
 const kpis = arr => arr.map(([b, s, c]) => `<div class="kpi ${c || ''}"><b>${b}</b><span>${s}</span></div>`).join('');
@@ -686,7 +703,6 @@ function seasonSum() {
     aid: rs.reduce((s, [, c]) => s + c.destek, 0), paid: rs.reduce((s, [fm, c]) => s + (isPaid(fm) ? c.destek : 0), 0)};
 }
 function renderBank() {
-  $('bYear').textContent = Y;
   const S = seasonSum(), rs = [...S.rs];
   $('bKpis').innerHTML = kpis([[mn(S.selem), 'selem portföyü'], [fmt(farmers.length), 'çiftçi · ' + fmt(S.da) + ' da'], [fmt(S.water / 1000) + ' bin m³', 'doğrulanmış su tasarrufu', 'g'], [`${S.ok.length} / ${farmers.length}`, 'tasarrufu doğrulanan'], [mn(S.aid), 'ajans desteği, banka üzerinden']]);
   rs.sort((a, b) => (b[1].pct ?? -999) - (a[1].pct ?? -999));
@@ -721,7 +737,6 @@ function renderTiers() {
   $('tierTbl').querySelectorAll('input').forEach(inp => inp.addEventListener('change', () => { const v = +inp.value; if (isNaN(v)) return; tiers[+inp.dataset.i][+inp.dataset.k] = v; renderAgency(); }));
 }
 function renderAgency() {
-  $('aYear').textContent = Y;
   $('tabK').setAttribute('aria-selected', aTab === 'K'); $('tabS').setAttribute('aria-selected', aTab === 'S');
   $('pK').hidden = aTab !== 'K'; $('pS').hidden = aTab !== 'S';
   aTab === 'K' ? renderKont() : renderPay();
@@ -755,27 +770,30 @@ function renderPay() {
 }
 
 function renderOva() {
-  const b = D.basin[Y];
+  const b = D.basin[oY];
   const avg = ys => ys.map(y => D.basin[y].irr_km2).reduce((p, q) => p + q, 0) / ys.length, dA = (avg(years.slice(-3)) / avg(years.slice(0, 3)) - 1) * 100;
   // "çok su" sınırı sabit değil: o yılın referans buharlaşmasıyla orantılı
   const etoM = years.map(etoOf).reduce((p, q) => p + q, 0) / years.length, heavy = y => D.fields.filter(g => (g.et[y] ?? 0) >= 550 * etoOf(y) / etoM).length;
-  $('ovaTitle').textContent = `Karapınar–Ereğli · ${Y}`;
-  $('ovaStats').innerHTML = [[fmt(b.irr_km2), 'km² sulanan alan'], [fmt(b.vol_hm3), 'milyon m³ su'], [`${heavy(Y)} / ${D.fields.length}`, 'çok su kullanan tarla'], [`+%${fmt(dA)}`, 'alan, 2016–18 → 2024–26']]
+  $('ovaTitle').textContent = `Karapınar–Ereğli · ${oY}`;
+  $('ovaYears').innerHTML = years.map(y => `<button data-y="${y}" aria-pressed="${y === oY}">${y}</button>`).join('');
+  $('ovaYears').querySelectorAll('button').forEach(bt => bt.addEventListener('click', () => { stopPlay(); setOvaYear(+bt.dataset.y); }));
+  const yb = $('ovaYears').querySelector('[aria-pressed=true]'); if (yb) $('ovaYears').scrollLeft = yb.offsetLeft - $('ovaYears').clientWidth / 2 + yb.offsetWidth / 2;
+  $('ovaStats').innerHTML = [[fmt(b.irr_km2), 'km² sulanan alan'], [fmt(b.vol_hm3), 'milyon m³ su'], [`${heavy(oY)} / ${D.fields.length}`, 'çok su kullanan tarla'], [`+%${fmt(dA)}`, 'alan, 2016–18 → 2024–26']]
     .map(([v, s]) => `<div><b>${v}</b><span>${s}</span></div>`).join('');
   basinDraw(); ovaMap.draw(); ovaFieldCard();
 }
 function ovaFieldCard() {
-  const f = ovaSel; if (!f) return; const r = calc(f, Y), fm = f.owner;
-  $('ovaField').innerHTML = `<h2>Tarla ${f.id} · ${fmt(f.area_ha * 10)} dekar</h2><div class="minis"><div><b>${fmt(r.now)}</b><span>ton/da, ${Y}</span></div><div><b>${fmt(r.base)}</b><span>ton/da, başlangıç</span></div></div>
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">${pill(r.save == null ? 'veri' : r.fallow ? 'nadas' : r.pct >= tiers[0][0] ? 'ok' : 'yok')}<button id="ovaOwner">${esc(fm.name)} →</button></div>`;
-  $('ovaOwner').addEventListener('click', () => { me = fm; location.hash = 'ciftci'; });
+  const f = ovaSel; if (!f) return; const r = calc(f, oY), fm = f.owner;
+  $('ovaField').innerHTML = `<h2>Tarla ${f.id} · ${fmt(f.area_ha * 10)} dekar</h2><div class="minis"><div><b>${fmt(r.now)}</b><span>ton/da, ${oY}</span></div><div><b>${fmt(r.base)}</b><span>ton/da, başlangıç</span></div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">${r.base == null ? '<span class="note">Başlangıç için önceki 3 yıl gerekir</span>' : pill(r.save == null ? 'veri' : r.fallow ? 'nadas' : r.pct >= tiers[0][0] ? 'ok' : 'yok')}<button id="ovaOwner">${esc(fm.name)} →</button></div>`;
+  $('ovaOwner').addEventListener('click', () => { me = fm; if (oY >= seasonYears()[0]) Y = oY; location.hash = 'ciftci'; });
 }
 function basinBars(fig, key) {
   if (!fig.clientWidth) return; const s = fig.querySelector('svg'), Wd = fig.clientWidth, Hd = fig.clientHeight, pb = 16, pt = 14;
   const vals = years.map(y => D.basin[y][key]), mx = Math.max(...vals) * 1.08, bw = Wd / years.length;
   s.innerHTML = years.map((y, i) => { const v = vals[i], h = v / mx * (Hd - pb - pt), x = i * bw;
-    return `<rect x="${x + bw * .15}" y="${Hd - pb - h}" width="${bw * .7}" height="${h}" rx="2" fill="${y === Y ? 'var(--deep)' : 'var(--blue)'}" opacity="${y === Y ? 1 : .45}"><title>${y}: ${fmt(v)}</title></rect>`
-      + (y === Y ? `<text x="${x + bw / 2}" y="${Hd - pb - h - 4}" font-size="11" font-weight="700" text-anchor="middle" fill="var(--ink)">${fmt(v)}</text>` : '')
+    return `<rect x="${x + bw * .15}" y="${Hd - pb - h}" width="${bw * .7}" height="${h}" rx="2" fill="${y === oY ? 'var(--deep)' : 'var(--blue)'}" opacity="${y === oY ? 1 : .45}"><title>${y}: ${fmt(v)}</title></rect>`
+      + (y === oY ? `<text x="${x + bw / 2}" y="${Hd - pb - h - 4}" font-size="11" font-weight="700" text-anchor="middle" fill="var(--ink)">${fmt(v)}</text>` : '')
       + `<text x="${x + bw / 2}" y="${Hd - 3}" font-size="10.5" text-anchor="middle" fill="var(--mute)">'${String(y).slice(2)}</text>`; }).join('');
 }
 function basinDraw() { basinBars($('figA'), 'irr_km2'); basinBars($('figB'), 'vol_hm3'); }
@@ -791,10 +809,13 @@ for (const t of document.querySelectorAll('table.m')) new MutationObserver(() =>
 // ---------- yönlendirme ----------
 const VIEWS = ['giris', 'ciftci', 'banka', 'ajans', 'ova'];
 function route() {
-  const h = location.hash.slice(1), cur = VIEWS.includes(h) ? h : 'giris';
+  const h = location.hash.slice(1); cur = VIEWS.includes(h) ? h : 'giris';
   for (const v of VIEWS) $('v-' + v).hidden = v !== cur;
   document.querySelectorAll('.roles a, .tabbar a').forEach(a => { if (a.getAttribute('href') === '#' + cur) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  window.scrollTo(0, 0);
+  window.scrollTo(0, 0); renderView();
+}
+function renderView() {
+  document.querySelectorAll('.ysel').forEach(x => x.value = Y);
   if (!D || !me) return;
   try {
     if (cur === 'ciftci') { $('farmerSel').value = me.id; renderFarmer(); }
@@ -820,7 +841,8 @@ async function init() {
   for (const f of D.fields) { const xs = f.poly.map(p => p[0]), ys = f.poly.map(p => p[1]); f.bb = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; }
   D.obIn = D.obruk.filter(o => o.px[0] >= 0 && o.px[1] >= 0 && o.px[0] < m.W && o.px[1] < m.H);
   Y = years[years.length - 1];
-  $('yearSel').innerHTML = years.filter(y => y >= years[0] + 3).map(y => `<option${y === Y ? ' selected' : ''}>${y}</option>`).join('');
+  oY = years[years.length - 1];
+  document.querySelectorAll('.ysel').forEach(sel => { sel.innerHTML = seasonYears().map(y => `<option>${y}</option>`).join(''); sel.value = Y; });
   farmers = buildFarmers();
   // varsayılan çiftçi (rapordaki örnek gibi): kontenjanda, tasarrufu doğrulanmış, ¾ kademede
   const inner = fm => fm.fields.every(f => f.bb[1] > D.meta.H * 0.2 && f.bb[3] < D.meta.H * 0.85 && f.bb[0] > D.meta.W * 0.1 && f.bb[2] < D.meta.W * 0.9);
@@ -836,7 +858,7 @@ startMap = MapView($('v-giris'), {cover: true, obruk: () => true, style: () => (
 let farmLayer = 'su';
 farmMap = MapView($('farmMap'), {interactive: true, smooth: true, maxZoom: 5, et: () => farmLayer === 'su', style: f => f.owner === me ? {c: '#ff6a3d', w: 2.4, halo: true} : {c: 'rgba(255,255,255,.5)', w: 1}, labels: () => me ? me.fields.map(f => [f, `Tarla ${f.id}`]) : [], obruk: () => true});
 const ovaPhone = () => $('ovaMap').clientWidth < 600;
-ovaMap = MapView($('ovaMap'), {interactive: true, tip: $('tip'), cover: ovaPhone, pads: () => ovaPhone() ? {t: 0, r: 0, b: 0, l: 0} : {t: 52, r: 56, b: 44, l: 10},
+ovaMap = MapView($('ovaMap'), {interactive: true, year: () => oY, tip: $('tip'), cover: ovaPhone, pads: () => ovaPhone() ? {t: 0, r: 0, b: 0, l: 0} : {t: 52, r: 56, b: 44, l: 10},
   et: () => $('lyrEt').checked, obruk: () => $('lyrObr').checked,
   style: f => !$('lyrFld').checked ? null : f === ovaSel ? {c: '#ff6a3d', w: 2.4, halo: true} : {c: 'rgba(255,255,255,.8)', w: 1.1},
   labels: () => ovaSel ? [[ovaSel, `Tarla ${ovaSel.id}`]] : [], onClick: f => { ovaSel = f; ovaMap.draw(); ovaFieldCard(); }});
@@ -848,13 +870,15 @@ $('zin').addEventListener('click', () => ovaMap.zoomAt(1.6, ovaMap.v.w / 2, ovaM
 $('zout').addEventListener('click', () => ovaMap.zoomAt(1 / 1.6, ovaMap.v.w / 2, ovaMap.v.h / 2));
 $('zfit').addEventListener('click', () => { ovaMap.fit(); ovaMap.draw(); });
 let timer = null;
+const stopPlay = () => { if (timer) { clearInterval(timer); timer = null; } $('play').textContent = '▶'; };
+function setOvaYear(y) { oY = y; renderOva(); flash('v-ova'); }
 $('play').addEventListener('click', () => {
-  if (timer) { clearInterval(timer); timer = null; $('play').textContent = '▶ Yıllar'; return; }
-  const ys = years.filter(y => y >= years[0] + 3); let i = 0; $('play').textContent = '■ Durdur';
-  const step = () => { Y = ys[i]; $('yearSel').value = Y; renderOva(); i++; if (i >= ys.length) { clearInterval(timer); timer = null; $('play').textContent = '▶ Yıllar'; } };
+  if (timer) { stopPlay(); return; }
+  let i = 0; $('play').textContent = '■';
+  const step = () => { oY = years[i]; renderOva(); i++; if (i >= years.length) stopPlay(); };
   step(); timer = setInterval(step, 900);
 });
-$('yearSel').addEventListener('change', e => { Y = +e.target.value; refresh(); });
+document.querySelectorAll('.ysel').forEach(sel => sel.addEventListener('change', e => { Y = +e.target.value; renderView(); flash('v-' + cur); }));
 $('farmerSel').addEventListener('change', e => { me = farmers.find(f => f.id === +e.target.value); renderFarmer(); farmMap.draw(); });
 $('reportBtn').addEventListener('click', () => { $('reportCard').hidden = !$('reportCard').hidden; if (!$('reportCard').hidden) report(); });
 $('approveAll').addEventListener('click', () => { farmers.forEach(fm => { if (farmCalc(fm, Y).destek > 0) approved.add(fm.id); }); renderPay(); });
