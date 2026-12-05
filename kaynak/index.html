@@ -149,6 +149,9 @@ tr.rej td{color:var(--mute)}
 /* how-it-works dialog */
 .dlg{position:fixed;inset:0;background:rgba(5,15,24,.62);display:grid;place-items:center;z-index:60;padding:16px}
 .dlg[hidden]{display:none}
+html.noscroll,html.noscroll body{overflow:hidden;overscroll-behavior:none}
+.dlg{overscroll-behavior:contain;touch-action:none}
+.dlg .box{overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
 .dlg .box{background:var(--card);color:var(--ink);border-radius:16px;max-width:900px;width:100%;max-height:92vh;overflow:auto;padding:20px}
 .dlg h2{margin:0 0 8px;font-size:22px}
 .dlg svg{width:100%;height:auto;display:block}
@@ -889,12 +892,15 @@ $('reportBtn').addEventListener('click', () => { $('reportCard').hidden = !$('re
 $('approveAll').addEventListener('click', () => { farmers.forEach(fm => { if (farmCalc(fm, Y).destek > 0) approved.add(fm.id); }); renderPay(); });
 $('budgetIn').addEventListener('input', e => { budget = Math.max(0, +e.target.value || 0); kAll = false; renderAgency(); });
 $('tabK').addEventListener('click', () => { aTab = 'K'; renderAgency(); }); $('tabS').addEventListener('click', () => { aTab = 'S'; renderAgency(); });
-const openHow = () => { $('howDlg').hidden = false; $('howClose').focus(); }, closeHow = () => { $('howDlg').hidden = true; $('howBtn').focus(); };
+// pencere açıkken arka sayfa kaymasın (telefonda kaydırma arkaya geçiyordu)
+const lockScroll = on => document.documentElement.classList.toggle('noscroll', on);
+const openHow = () => { $('howDlg').hidden = false; lockScroll(true); $('howDlg').querySelector('.box').scrollTop = 0; $('howClose').focus({preventScroll: true}); },
+  closeHow = () => { $('howDlg').hidden = true; lockScroll(false); $('howBtn').focus({preventScroll: true}); };
 $('howBtn').addEventListener('click', openHow); $('howClose').addEventListener('click', closeHow);
 $('howDlg').addEventListener('click', e => { if (e.target === $('howDlg')) closeHow(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('howDlg').hidden) closeHow(); });
 $('goDemo').addEventListener('click', () => { location.hash = 'ciftci'; });
-$('howGo').addEventListener('click', () => { $('howDlg').hidden = true; location.hash = 'ciftci'; });
+$('howGo').addEventListener('click', () => { $('howDlg').hidden = true; lockScroll(false); location.hash = 'ciftci'; });
 new ResizeObserver(() => { if (D && !$('v-ova').hidden) basinDraw(); }).observe($('figA'));
 window.addEventListener('hashchange', route);
 route();
