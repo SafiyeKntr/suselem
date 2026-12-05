@@ -323,8 +323,8 @@ tr.cut td{border-top:2px dashed var(--red)}
 <section class="start view-start" id="v-giris" style="padding:0;max-width:none">
   <div class="in">
     <span class="mtag">Prototip · uydu verisi gerçek, kullanıcılar örnek</span>
-    <h1>Damlaya değil, havzaya kazandırılan suya destek.</h1>
-    <p class="l">Banka ürünü hasattan önce peşin alır, uydu her tarlanın gerçek suyunu ölçer. Tasarruf eden çiftçinin kâr payını kalkınma ajansı geri öder.</p>
+    <h1>Su yeraltında, birikim çiftçide kalsın.</h1>
+    <p class="l">Banka ürünü hasattan önce peşin alır, uydu çiftçinin bütün tarlalarının gerçek suyunu ölçer. Tasarruf edenin kâr payını kalkınma ajansı geri öder. Ürün değiştirmek şart değil.</p>
     <div class="btns"><button class="ghost" id="howBtn">Nasıl çalışır?</button><button class="btn-p" id="goDemo">Canlı demoyu aç</button></div>
     <div class="tiles">
       <a class="tile" href="#ciftci"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><b>Çiftçi</b><span>Selem, tasarrufum, desteğim</span></a>
@@ -369,7 +369,7 @@ tr.cut td{border-top:2px dashed var(--red)}
       <div class="card"><h2>Program bütçesi</h2><div class="meter" id="kMeter"></div><div class="legendrow" id="kLeg"></div>
         <p class="note" style="margin:10px 0 0">Sıra tasarruf potansiyeline göre: bitkinin ihtiyacından en çok fazla sulanan tarlalar önce. Bütçe dolunca kontenjan kapanır; dışarıda kalan çiftçinin selemi ve ölçümü sürer.</p></div>
       <div class="card"><h2>Ayarlar</h2><div class="set" style="grid-template-columns:minmax(0,1fr)">
-        <label for="budgetIn">Yıllık bütçe, TL<input id="budgetIn" type="number" min="0" step="500000" value="12000000"></label></div>
+        <label for="budgetIn">Yıllık bütçe, TL<input id="budgetIn" type="number" min="0" step="250000" value="4000000"></label></div>
         <div class="note" style="margin:12px 0 4px">Kademeli destek · kâr payının ne kadarı ödenir</div>
         <table class="tiers" id="tierTbl"></table>
         <p class="note" style="margin:6px 0 0">Kesin eşikler 2027 kalibrasyonundan sonra belirlenir.</p></div>
@@ -435,13 +435,15 @@ const KWH = 0.82, TARIFF = 4.94, CO2 = 0.459, MIN_NB = 5;
 // Selem (örnek): banka beklenen hasadın %60'ını peşin alır ve aynı gün alıcıya %20 fazlasına satar.
 // Aradaki fark bankanın kâr payıdır = ajansın ödeyebileceği en yüksek destek.
 const SHARE = 0.6, KAR = 0.20, KC = 0.55;
+// selem yalnızca Tarım ve Orman Bakanlığı'nın su kısıtı havzalarında desteklediği ürünlerde (mısır ve şeker pancarı alınmaz)
 const CROPS = {
+  bugday: {ad: 'Buğday', verim: 0.55, fiyat: 13000, alici: 'Un fabrikası'},
   nohut: {ad: 'Nohut', verim: 0.20, fiyat: 50000, alici: 'Bakliyat fabrikası'},
   mercimek: {ad: 'Mercimek', verim: 0.18, fiyat: 40000, alici: 'Bakliyat fabrikası'},
   arpa: {ad: 'Arpa', verim: 0.50, fiyat: 12000, alici: 'TMO'}};
 let tiers = [[10, 50], [15, 75], [20, 100]];
 
-let oY = 0, cur = 'giris', bFilter = 'all', bAll = false, kAll = false, D, years = [], Y, et = {}, etCanvas = {}, rgbImg = null, farmers = [], me = null, budget = 12000000, aTab = 'K';
+let oY = 0, cur = 'giris', bFilter = 'all', bAll = false, kAll = false, D, years = [], Y, et = {}, etCanvas = {}, rgbImg = null, farmers = [], me = null, budget = 4000000, aTab = 'K';
 const approved = new Set(), appeals = new Set();
 const hash = (n, k) => ((n * 2654435761 + k * 40503) >>> 0) % 1000 / 1000;
 
@@ -514,7 +516,7 @@ function aidState(fm, c) {
 const FIRST = ['Hasan','Ayşe','Mehmet','Fatma','Ali','Zeynep','Mustafa','Emine','Hüseyin','Hatice','İbrahim','Elif','Osman','Meryem','Yusuf','Sultan','Ramazan','Havva','Halil','Zehra','Kemal','Şerife','Recep','Gülsüm','Murat','Nuray','Ahmet','Hanife','Bekir','Esra'];
 const INIT = 'YKDŞRTAÇBÖSGEUMİPZCNLHVOF';
 function contract(fm) {
-  const cr = CROPS[fm.crop], ton = Math.round(fm.da * cr.verim * SHARE * 10) / 10, sale = Math.round(ton * cr.fiyat);
+  const cr = CROPS[fm.crop], ton = Math.round(fm.sda * cr.verim * SHARE * 10) / 10, sale = Math.round(ton * cr.fiyat);
   const selem = Math.round(sale / (1 + KAR)); return {ton, sale, selem, kar: sale - selem};
 }
 function buildFarmers() {
@@ -525,10 +527,12 @@ function buildFarmers() {
     [...left].filter(o => dist(o, f) < 2500).sort((a, b) => dist(a, f) - dist(b, f)).slice(0, k - 1).forEach(o => { left.delete(o); g.push(o); });
     const i = out.length, fi = (i * 7) % FIRST.length, h = hash(i + 1, 3);
     const fm = {id: i + 1, name: `${FIRST[fi]} ${INIT[(i * 11) % INIT.length]}.`, fields: g, town: f.lon < 33.75 ? 'Karapınar' : 'Ereğli',
-      crop: h < 0.5 ? 'nohut' : h < 0.75 ? 'mercimek' : 'arpa',
+      crop: h < 0.35 ? 'nohut' : h < 0.65 ? 'bugday' : h < 0.8 ? 'mercimek' : 'arpa',
+      // münavebe: bu yıl arazinin bir kısmına hububat/baklagil ekilir, selem o kısımda; kalan tarlalarda pancar ve mısır sürer
+      sShare: 0.3 + 0.2 * hash(i + 1, 11),
       equip: ['Damla sulama · murabaha', '', '', 'Güneş pompası · icara', ''][(f.id * 13) % 5],
       tags: [hash(i + 1, 5) < 0.7 ? 'Kooperatif' : '', fi % 2 ? 'Kadın' : '', hash(i + 1, 9) < 0.2 ? 'Genç' : ''].filter(Boolean)};
-    fm.da = g.reduce((s, x) => s + x.area_ha * 10, 0); fm.c = contract(fm);
+    fm.da = g.reduce((s, x) => s + x.area_ha * 10, 0); fm.sda = Math.max(10, Math.round(fm.da * fm.sShare)); fm.c = contract(fm);
     out.push(fm);
   }
   for (const fm of out) for (const f of fm.fields) f.owner = fm;
@@ -660,7 +664,7 @@ function renderFarmer() {
   const fm = me, c = farmCalc(fm, Y), k = fm.c, cr = CROPS[fm.crop], last = Y === years[years.length - 1];
   const [aCls, aTxt] = aidState(fm, c), paid = c.destek > 0 && isPaid(fm);
   $('fName').textContent = fm.name;
-  $('fSub').textContent = `${fm.town} · ${fm.fields.length} parsel · ${fmt(c.da)} dekar · ${cr.ad}`;
+  $('fSub').textContent = `${fm.town} · ${fm.fields.length} parsel · ${fmt(c.da)} dekar`;
   // tasarruf oranı çubuğu: 0–25 %, kademe çizgileri
   const P = Math.max(0, Math.min(25, c.pct ?? 0)), pos = v => v / 25 * 100 + '%';
   const marks = tiers.map(([t, p]) => `<i style="left:${pos(t)}"></i><em style="left:${pos(t)}">%${t}<br><small>${p === 100 ? 'tamamı' : p === 75 ? '¾' : p === 50 ? '½' : '%' + p}</small></em>`).join('');
@@ -674,11 +678,13 @@ function renderFarmer() {
       <div class="tb"><span style="width:${pos(P)}"></span>${marks}</div></div>
     <div class="facts"><div><b>${fmt(c.saved)}</b><span>m³ su kurtarıldı</span></div><div><b>${fmt(c.kwh / 1000, 1)}</b><span>MWh elektrik</span></div><div><b>${fmt(c.use / c.da)}</b><span>ton/da harcandı</span></div></div>`;
   $('contractCard').innerHTML = `<h2>Selem sözleşmesi</h2><div class="kv">
+    <span>Ekim planı</span><b>${fmt(fm.sda)} da ${cr.ad.toLowerCase()} (selem) · ${fmt(fm.da - fm.sda)} da şeker pancarı, mısır <small>münavebe; ürün değiştirmek şart değil</small></b>
     <span>Ürün</span><b>${fmt(k.ton, 1)} ton ${cr.ad.toLowerCase()} · Temmuz'da teslim</b>
     <span>Banka öder</span><b>${fmt(k.selem)} TL, peşin</b>
     <span>Alıcı</span><b>${cr.alici} · ${fmt(k.sale)} TL</b>
     <span>En yüksek destek</span><b>${fmt(k.kar)} TL <small>bankanın kâr payı</small></b>
-    ${fm.equip ? `<span>Ekipman</span><b>${fm.equip}</b>` : ''}</div>`;
+    ${fm.equip ? `<span>Ekipman</span><b>${fm.equip}, 5 yıl <small>kâr payını kalkınma ajansı karşılar</small></b>` : ''}</div>
+    <p class="note" style="margin:10px 0 0">Tasarruf bütün tarlalarda birlikte ölçülür: kısıntılı sulama, akşam sulaması ve damla sulama da sayılır.</p>`;
   const ys = String(Y), steps = [
     ['done', 'Başvuru', `Şubat · ${fm.tags.includes('Kooperatif') ? 'kooperatif üzerinden' : 'ziraat odası'}`, c.inK ? 'Kontenjanda' : 'Kontenjan dışı'],
     ['done', 'Selem ödemesi', `Mart ${ys}`, `${fmt(k.selem)} TL`],
@@ -734,7 +740,7 @@ Uyduyla doğrulanmış su tasarrufu: ${fmt(S.water)} m³ (${S.ok.length} çiftç
 Kalkınma ajansı kâr payı desteği: ${fmt(S.aid)} TL (kontenjan ${kont(Y).ids.size} çiftçi)
 Ekipman finansmanı: ${eq} çiftçi (damla sulama, güneş enerjili pompa)
 Ölçüm: Landsat 8/9 + ERA5 · Turkuaz Havza ölçüm platformu`;
-  $('reportCard').innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h2 style="margin:0">Kalkınma ajansı ve kaynak sağlayıcılar için</h2><button id="copyRep">Kopyala</button></div><pre style="white-space:pre-wrap;font:14px/1.6 'Source Sans 3',sans-serif;margin:10px 0 0">${esc(txt)}</pre>`;
+  $('reportCard').innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h2 style="margin:0">Kalkınma ajansı için</h2><button id="copyRep">Kopyala</button></div><pre style="white-space:pre-wrap;font:14px/1.6 'Source Sans 3',sans-serif;margin:10px 0 0">${esc(txt)}</pre>`;
   $('copyRep').addEventListener('click', async () => { try { await navigator.clipboard.writeText(txt); $('copyRep').textContent = 'Kopyalandı'; } catch (e) { $('copyRep').textContent = 'Kopyalanamadı'; } });
 }
 
@@ -753,7 +759,7 @@ function renderKont() {
   const K = kont(Y), cap = Math.max(budget, 1), pc = v => Math.min(100, v / cap * 100) + '%', n = needOf(Y);
   $('kMeter').innerHTML = `<i style="width:${pc(K.cum)};background:var(--blue)"></i>`;
   $('kLeg').innerHTML = `<span><i class="d el"></i>Ayrılan ${fmt(K.cum)} TL</span><span>Kalan ${fmt(budget - K.cum)} TL</span>`;
-  $('kKpis').innerHTML = kpis([[fmt(farmers.length), 'başvuru'], [fmt(K.ids.size), 'kontenjanda', 'g'], [fmt(farmers.length - K.ids.size), 'kontenjan dışı · selem sürüyor'], [n ? fmt(n) : '–', 'bitkinin ihtiyacı, ton/da']]);
+  $('kKpis').innerHTML = kpis([[fmt(farmers.length), 'başvuru'], [fmt(K.ids.size), 'kontenjanda', 'g'], [fmt(farmers.length - K.ids.size), 'kontenjan dışı · selem sürüyor'], [n ? fmt(n) : '–', 'bitkinin ihtiyacı, ton/da'], [fmt(farmers.filter(fm => fm.equip).length), 'ekipman kâr payı desteği · ekipman alınınca']]);
   const lim = kAll ? K.list : K.list.slice(0, Math.max(20, K.cut + 4));
   $('kTable').innerHTML = `<thead><tr><th>Çiftçi</th><th class="n">Fazla sulama, ton/da</th><th class="n mh">Dekar</th><th class="n">En yüksek destek, TL</th><th class="mh">Öncelik</th><th>Karar</th></tr></thead><tbody>${lim.map((r, i) =>
     `<tr class="${r.ok ? '' : 'rej'}${i === K.cut ? ' cut' : ''}"><td><b>${i + 1}. ${esc(r.fm.name)}</b></td><td class="n">${r.pot == null ? '–' : fmt(r.pot)}</td><td class="n">${fmt(r.fm.da)}</td><td class="n">${fmt(r.fm.c.kar)}</td><td>${tagChips(r.fm)}</td><td>${r.ok ? '<span class="pill ok">Kontenjanda</span>' : '<span class="pill no">Bütçe doldu</span>'}</td></tr>`).join('')}</tbody>`;

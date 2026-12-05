@@ -2,13 +2,13 @@
 
 **Canlı prototip:** https://safiyekntr.github.io/suselem/
 
-**Damlaya değil, havzaya kazandırılan suya destek.** Turkuaz Havza (eski adıyla SuSelem), Konya Kapalı Havzası'nda yeraltı suyunu korumak için kamu desteğini ekipman alımına değil, uydudan ölçülen gerçek su tasarrufuna bağlayan bir katılım finansmanı modelidir. Pilot bölge Karapınar–Ereğli ovasıdır.
+**Su yeraltında, birikim çiftçide kalsın.** Turkuaz Havza (eski adıyla SuSelem), Konya Kapalı Havzası'nda yeraltı suyunu korumak için kamu desteğini ekipman alımına değil, uydudan ölçülen gerçek su tasarrufuna bağlayan bir katılım finansmanı modelidir. Pilot bölge Karapınar–Ereğli ovasıdır.
 
 ## Model
 
-1. **Ölç:** Uydu her tarlanın sezonluk gerçek su tüketimini ölçer. Su ruhsatsız bir kuyudan gelse bile tüketim görünür; sahaya cihaz konmaz.
-2. **Finanse et:** Vakıf Katılım, az su isteyen ürünün (nohut, mercimek, arpa) bir kısmını hasattan önce peşin satın alır (selem). Aynı dönemde ürünü bir alıcıya sabit fiyatla satar; aradaki fark bankanın kâr payıdır. Damla sulama ve güneş enerjili pompa ise kalkınma bankalarının uzun vadeli yeşil kaynağıyla taksitlendirilir (murabaha, icara).
-3. **Destekle:** Uydu tasarrufu doğrularsa kalkınma ajansı (pilotta Mevlana Kalkınma Ajansı) selemdeki kâr payını tasarruf oranında çiftçiye geri öder. Para aracı banka üzerinden çiftçinin hesabına geçer.
+1. **Ölç:** Uydu çiftçinin bütün tarlalarının sezonluk gerçek su tüketimini (evapotranspirasyon) ölçer. Ölçüm kuyuya değil tarlaya bakar; su ruhsatsız bir kuyudan gelse bile tüketim görünür, sahaya cihaz konmaz.
+2. **Finanse et:** Vakıf Katılım, Tarım ve Orman Bakanlığı'nın su kısıtı havzalarında desteklediği bir ürünün (buğday, arpa, nohut, mercimek) bir kısmını hasattan önce peşin satın alır (selem) ve aynı dönemde bir alıcıya sabit fiyatla satar; aradaki fark bankanın kâr payıdır. Selem münavebe gereği o yıl ekilen hububat ya da baklagil tarlasında yapılır; çiftçinin ürün değiştirmesi şart değildir. Damla sulama ve güneş enerjili pompa 3–7 yıl taksitle satılır ya da kiralanır (murabaha, icara); bu finansmanın kâr payını kalkınma ajansı karşılar.
+3. **Destekle:** Uydu tasarrufu doğrularsa kalkınma ajansı (pilotta Mevlana Kalkınma Ajansı) selemdeki kâr payını tasarruf oranında çiftçiye geri öder. Tasarruf bütün tarlalarda ölçüldüğü için pancar ve mısır tarlalarındaki kısıntılı sulama, akşam sulaması ve damla sulama da sayılır. Para aracı banka üzerinden, Kasım'da çiftçinin hesabına geçer. Ajansın bütçesini Sanayi ve Teknoloji Bakanlığı sağlar.
 
 | Uydunun doğruladığı tasarruf | Ajansın ödediği (örnek oranlar) |
 |---|---|
@@ -25,8 +25,8 @@ Telefonda bir uygulama gibi, bilgisayarda bir panel gibi çalışan web platform
 
 | Ekran | Kim kullanır | Neler var |
 |---|---|---|
-| **Çiftçi** | Çiftçi ya da kooperatif danışmanı | Tarlalarının haritası (yakınlaştırma, gezinme, su tüketimi ya da uydu görüntüsü); selemle alınan peşin para, ajans desteği, elektrik tasarrufu; tasarruf oranı ve kademeler; selem sözleşmesi (ürün, alıcı, en yüksek destek); sezon adımları; parseller; SMS; itiraz |
-| **Banka** | Vakıf Katılım | Selem portföyü: çiftçi, ürün, selem tutarı, alıcı, doğrulanmış tasarruf, ajans desteğinin durumu; filtreler; kalkınma ajansı ve kaynak sağlayıcılar için etki raporu (su, elektrik, CO₂) |
+| **Çiftçi** | Çiftçi ya da kooperatif danışmanı | Tarlalarının haritası (yakınlaştırma, gezinme, su tüketimi ya da uydu görüntüsü); selemle alınan peşin para, ajans desteği, elektrik tasarrufu; tasarruf oranı ve kademeler; selem sözleşmesi (ekim planı, ürün, alıcı, en yüksek destek, ekipman); sezon adımları; parseller; SMS; itiraz |
+| **Banka** | Vakıf Katılım | Selem portföyü: çiftçi, ürün, selem tutarı, alıcı, doğrulanmış tasarruf, ajans desteğinin durumu; filtreler; kalkınma ajansı için etki raporu (su, elektrik, CO₂) |
 | **Kalkınma ajansı** | Ajans program ekibi | *Şubat · Kontenjan:* yıllık bütçe, kademeli oranlar, tasarruf potansiyeline göre sıralı başvurular ve bütçe sınırı. *Kasım · Sonuç ve ödeme:* doğrulanan çiftçiler, kademe, ödenecek kâr payı, m³ başına maliyet, tek tek ya da toplu onay, nadas ve itiraz incelemesi |
 | **Ova** | Kamu ve havza yönetimi | 2016–2026 su tüketimi haritası ("Su" katmanı kapatılınca uydu görüntüsü), tarlalar, obruklar, yıllar animasyonu, sulanan alan ve harcanan su grafikleri |
 
@@ -43,8 +43,9 @@ Telefonda bir uygulama gibi, bilgisayarda bir panel gibi çalışan web platform
 
 **Örnek (prototip için):**
 - Çiftçi adları ve 131 tarlanın 99 çiftçiye dağılımı; kooperatif, kadın ve genç çiftçi etiketleri.
-- Selem sözleşmeleri: beklenen hasadın %60'ı (nohut 200, mercimek 180, arpa 500 kg/dekar), alıcı fiyatları (nohut 50.000, mercimek 40.000, arpa 12.000 TL/ton), %20 kâr payı. Ortalama selem dekar başına yaklaşık 4.300 TL.
-- Ajans bütçesi (12 milyon TL), kademeli oranlar ve ekipman bilgileri.
+- Ekim planı: her çiftçinin arazisinin %30–50'sinde bu yıl buğday, arpa, nohut ya da mercimek (selem bu kısımda); kalan tarlalarda şeker pancarı ve mısır.
+- Selem sözleşmeleri: beklenen hasadın %60'ı (buğday 550, arpa 500, nohut 200, mercimek 180 kg/dekar), alıcı fiyatları (buğday 13.000 TL/ton, un fabrikası; arpa 12.000, TMO; nohut 50.000 ve mercimek 40.000, bakliyat fabrikası), %20 kâr payı. Ortalama selem, selem yapılan dekar başına yaklaşık 4.000 TL.
+- Ajans bütçesi (4 milyon TL), kademeli oranlar ve ekipman bilgileri.
 - Bitkinin su ihtiyacı: referans buharlaşma × 0,55 (kontenjan sıralaması için basit bir yaklaşım).
 
 ## Tasarruf nasıl hesaplanıyor?
@@ -63,7 +64,7 @@ Pilotta başlangıç noktası program duyurulmadan önceki üç yıldan bir kez 
 index.html          Canlı site (GitHub Pages bunu açar). Kod ve veri tek dosyada.
 kaynak/
   index.html        Sayfa kodu: HTML + CSS + JavaScript (okunaklı hali)
-  akis.svg          "Nasıl çalışır?" şeması: 7 taraf, 9 akış
+  akis.svg          "Nasıl çalışır?" şeması: 6 taraf, 8 akış
   data.json         Uydu ölçümleri (sitede kullanılan kısım)
   build.py          kaynak/ dosyalarından kökteki index.html'i üretir
 uydu/
