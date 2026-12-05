@@ -1,8 +1,8 @@
-# SuSelem · Uyduyla ölçülen su tasarrufuna katılım finansmanı
+# Turkuaz Havza · Uyduyla ölçülen su tasarrufuna katılım finansmanı
 
 **Canlı prototip:** https://safiyekntr.github.io/suselem/
 
-**Damlaya değil, havzaya kazandırılan suya destek.** SuSelem, Konya Kapalı Havzası'nda yeraltı suyunu korumak için kamu desteğini ekipman alımına değil, uydudan ölçülen gerçek su tasarrufuna bağlayan bir katılım finansmanı modelidir. Pilot bölge Karapınar–Ereğli ovasıdır.
+**Damlaya değil, havzaya kazandırılan suya destek.** Turkuaz Havza (eski adıyla SuSelem), Konya Kapalı Havzası'nda yeraltı suyunu korumak için kamu desteğini ekipman alımına değil, uydudan ölçülen gerçek su tasarrufuna bağlayan bir katılım finansmanı modelidir. Pilot bölge Karapınar–Ereğli ovasıdır.
 
 ## Model
 
@@ -25,10 +25,10 @@ Telefonda bir uygulama gibi, bilgisayarda bir panel gibi çalışan web platform
 
 | Ekran | Kim kullanır | Neler var |
 |---|---|---|
-| **Çiftçi** | Çiftçi ya da kooperatif danışmanı | Selemle alınan peşin para, ajans desteği, elektrik tasarrufu; tasarruf oranı ve kademeler; selem sözleşmesi (ürün, alıcı, en yüksek destek); sezon adımları; parseller; SMS; itiraz |
+| **Çiftçi** | Çiftçi ya da kooperatif danışmanı | Tarlalarının haritası (yakınlaştırma, gezinme, su tüketimi ya da uydu görüntüsü); selemle alınan peşin para, ajans desteği, elektrik tasarrufu; tasarruf oranı ve kademeler; selem sözleşmesi (ürün, alıcı, en yüksek destek); sezon adımları; parseller; SMS; itiraz |
 | **Banka** | Vakıf Katılım | Selem portföyü: çiftçi, ürün, selem tutarı, alıcı, doğrulanmış tasarruf, ajans desteğinin durumu; filtreler; kalkınma ajansı ve kaynak sağlayıcılar için etki raporu (su, elektrik, CO₂) |
 | **Kalkınma ajansı** | Ajans program ekibi | *Şubat · Kontenjan:* yıllık bütçe, kademeli oranlar, tasarruf potansiyeline göre sıralı başvurular ve bütçe sınırı. *Kasım · Sonuç ve ödeme:* doğrulanan çiftçiler, kademe, ödenecek kâr payı, m³ başına maliyet, tek tek ya da toplu onay, nadas ve itiraz incelemesi |
-| **Ova** | Kamu ve havza yönetimi | 2016–2026 su tüketimi haritası, tarlalar, obruklar, yıllar animasyonu, sulanan alan ve harcanan su grafikleri |
+| **Ova** | Kamu ve havza yönetimi | 2016–2026 su tüketimi haritası ("Su" katmanı kapatılınca uydu görüntüsü), tarlalar, obruklar, yıllar animasyonu, sulanan alan ve harcanan su grafikleri |
 
 Sağ üstteki **Sezon** seçiciyle 2019–2026 arasındaki yıllar gezilebilir. Ajans ekranında bütçeyi ya da kademeleri değiştirince kontenjan ve ödemeler anında yeniden hesaplanır.
 
@@ -39,6 +39,7 @@ Sağ üstteki **Sezon** seçiciyle 2019–2026 arasındaki yıllar gezilebilir. 
 - Yükseklik düzeltmesi Copernicus DEM'den, referans buharlaşma ve yağış ERA5'ten (Open-Meteo).
 - Uydu görüntüsünden otomatik bulunan 131 sulanan tarla ve koordinatları yayımlanmış 35 obruk.
 - Birim: 1 mm su = dekar başına 1 ton = 1 m³.
+- Haritada yakınlaşınca gelen yüksek çözünürlüklü uydu fotoğrafı: Esri World Imagery (Esri, Maxar, Earthstar Geographics); internet bağlantısı gerekir. Su tüketimi hesabı bu görüntüden değil, Landsat'tan yapılır.
 
 **Örnek (prototip için):**
 - Çiftçi adları ve 131 tarlanın 99 çiftçiye dağılımı; kooperatif, kadın ve genç çiftçi etiketleri.
@@ -66,12 +67,12 @@ kaynak/
   data.json         Uydu ölçümleri (sitede kullanılan kısım)
   build.py          kaynak/ dosyalarından kökteki index.html'i üretir
 uydu/
-  SuSelem_Karapinar_ET.ipynb   Uydu verisini üreten Google Colab not defteri
+  Turkuaz Havza_Karapinar_ET.ipynb   Uydu verisini üreten Google Colab not defteri
 ```
 
 ## Kendin üretmek istersen
 
-**Uydu verisi:** `uydu/SuSelem_Karapinar_ET.ipynb` dosyasını Google Colab'da aç ve *Çalışma zamanı → Tümünü çalıştır* de. Yaklaşık 20–30 dakika sürer, hesap veya API anahtarı gerekmez (Microsoft Planetary Computer ve Open-Meteo açık verileri). Çıktı `suselem_karapinar.json` dosyasıdır; `kaynak/data.json` bu dosyanın sitede kullanılan kısmıdır.
+**Uydu verisi:** `uydu/Turkuaz Havza_Karapinar_ET.ipynb` dosyasını Google Colab'da aç ve *Çalışma zamanı → Tümünü çalıştır* de. Yaklaşık 20–30 dakika sürer, hesap veya API anahtarı gerekmez (Microsoft Planetary Computer ve Open-Meteo açık verileri). Çıktı `suselem_karapinar.json` dosyasıdır; `kaynak/data.json` bu dosyanın sitede kullanılan kısmıdır.
 
 **Site:** Kodu değiştirdikten sonra `python kaynak/build.py` çalıştır. Kökteki `index.html` yeniden üretilir; denemek için tarayıcıda açman yeterli. (`kaynak/index.html` tek başına açılmaz, veriyi yanındaki dosyadan okur.)
 
